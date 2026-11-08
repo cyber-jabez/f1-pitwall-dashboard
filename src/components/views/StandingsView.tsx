@@ -2,8 +2,35 @@ import React, { useState, useEffect } from 'react'
 import { jolpicaClient, DriverStanding, ConstructorStanding } from '../../services/jolpicaClient'
 import { DataProvenanceBadge } from '../ui/DataProvenanceBadge'
 import type { ProvenanceMetadata } from '../../services/dataProvenance'
-import ShinyText from '../reactbits/ShinyText'
+import { PageHeader } from '../shell/PageHeader'
+import {
+  DataTable,
+  Column,
+  StatBlock,
+  StatGrid,
+  SegmentedControl,
+  Select,
+  Button,
+  TableSkeleton,
+  ErrorState,
+  EmptyState,
+} from '../common'
 import { RefreshCw, ExternalLink } from 'lucide-react'
+
+// Map constructor IDs to authentic F1 team colors
+const TEAM_COLORS: Record<string, string> = {
+  ferrari: '#DC0000',
+  mclaren: '#FF8000',
+  red_bull: '#3671C6',
+  mercedes: '#27F4D2',
+  aston_martin: '#229971',
+  alpine: '#0093CC',
+  williams: '#64C4FF',
+  haas: '#B6BABD',
+  rb: '#6692FF',
+  sauber: '#52E252',
+  kick_sauber: '#52E252',
+}
 
 export const StandingsView: React.FC = () => {
   const [tab, setTab] = useState<'drivers' | 'constructors'>('drivers')
@@ -38,28 +65,268 @@ export const StandingsView: React.FC = () => {
     loadStandings(selectedSeason)
   }, [tab, selectedSeason])
 
-  return (
-    <div className="min-h-screen bg-[#080808] text-[#F5F5F5] pt-20 pb-16 px-4 sm:px-6 lg:px-8 font-mono">
-      {/* Editorial Header */}
-      <div className="max-w-7xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#292929] pb-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 bg-[#E10600]" />
-            <span className="font-mono text-[10px] text-[#858585] uppercase tracking-widest block">
-              FIA WORLD CHAMPIONSHIP // JOLPICA ERGAST LIVE API
+  // Stat calculation for hero metric bar
+  const leaderDriver = driverStandings[0]
+  const p2Driver = driverStandings[1]
+  const leaderGap =
+    leaderDriver && p2Driver
+      ? Number(leaderDriver.points) - Number(p2Driver.points)
+      : 0
+
+  const leaderConstructor = constructorStandings[0]
+  const p2Constructor = constructorStandings[1]
+  const constructorGap =
+    leaderConstructor && p2Constructor
+      ? Number(leaderConstructor.points) - Number(p2Constructor.points)
+      : 0
+
+  // Driver Table Columns
+  const driverColumns: Column<DriverStanding>[] = [
+    {
+      key: 'pos',
+      header: 'POS',
+      width: '70px',
+      render: (ds) => {
+        const isP1 = ds.position === '1'
+        return (
+          <div className="flex items-center gap-2">
+            <span
+              className={`font-display font-bold text-base leading-none tabular-nums ${
+                isP1 ? 'text-white' : 'text-graphite-300'
+              }`}
+            >
+              P{String(ds.position).padStart(2, '0')}
+            </span>
+            {isP1 && (
+              <span className="w-1.5 h-1.5 bg-rosso shrink-0" title="Championship Leader" />
+            )}
+          </div>
+        )
+      },
+    },
+    {
+      key: 'driver',
+      header: 'DRIVER',
+      sortable: true,
+      render: (ds) => {
+        const num = ds.Driver.permanentNumber
+        const code = ds.Driver.code
+        const isFerrari = ds.Constructors.some(
+          (c) => c.constructorId.toLowerCase() === 'ferrari'
+        )
+
+        return (
+          <div className="flex flex-col py-0.5">
+            <div className="flex items-center gap-2">
+              <span className="font-display font-bold text-sm text-white uppercase tracking-wide">
+                {ds.Driver.givenName} {ds.Driver.familyName}
+              </span>
+              {isFerrari && (
+                <span className="px-1 py-0.2 bg-rosso text-white font-mono text-[9px] font-bold">
+                  SF
+                </span>
+              )}
+            </div>
+            <span className="text-[10px] text-graphite-400 font-mono">
+              {code ? `[${code}] ` : ''}#{num || '—'} // {ds.Driver.nationality.toUpperCase()}
             </span>
           </div>
-          <h1 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-white flex items-center gap-3">
-            CHAMPIONSHIP <ShinyText text="STANDINGS" speed={2.5} className="text-[#FED500]" />
-          </h1>
-        </div>
+        )
+      },
+    },
+    {
+      key: 'constructor',
+      header: 'CONSTRUCTOR',
+      sortable: true,
+      render: (ds) => (
+        <span className="font-display font-bold text-xs uppercase text-graphite-300 tracking-wider">
+          {ds.Constructors.map((c) => c.name).join(' / ')}
+        </span>
+      ),
+    },
+    {
+      key: 'gap',
+      header: 'GAP',
+      align: 'right',
+      render: (ds) => {
+        if (!leaderDriver) return '—'
+        const gap = Number(leaderDriver.points) - Number(ds.points)
+        return (
+          <span className="font-mono text-xs tabular-nums text-graphite-400">
+            {gap === 0 ? 'LEADER' : `-${gap} PTS`}
+          </span>
+        )
+      },
+    },
+    {
+      key: 'wins',
+      header: 'WINS',
+      align: 'center',
+      width: '80px',
+      render: (ds) => (
+        <span
+          className={`font-mono font-bold text-xs tabular-nums ${
+            Number(ds.wins) > 0 ? 'text-white' : 'text-graphite-400'
+          }`}
+        >
+          {ds.wins}
+        </span>
+      ),
+    },
+    {
+      key: 'points',
+      header: 'POINTS',
+      align: 'right',
+      width: '110px',
+      sortable: true,
+      render: (ds) => (
+        <span className="font-mono font-bold text-sm text-white tabular-nums">
+          {ds.points} <span className="text-[10px] text-graphite-400 font-normal">PTS</span>
+        </span>
+      ),
+    },
+    {
+      key: 'actions',
+      header: '',
+      align: 'right',
+      width: '60px',
+      render: (ds) =>
+        ds.Driver.url ? (
+          <a
+            href={ds.Driver.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-graphite-400 hover:text-white transition-colors"
+            title="FIA Career Profile"
+          >
+            <ExternalLink className="w-3.5 h-3.5 ml-auto" />
+          </a>
+        ) : null,
+    },
+  ]
 
-        {/* Season Selector & Tab Toggles */}
-        <div className="flex flex-wrap items-center gap-2.5">
-          <select
+  // Constructor Table Columns
+  const constructorColumns: Column<ConstructorStanding>[] = [
+    {
+      key: 'pos',
+      header: 'POS',
+      width: '70px',
+      render: (cs) => {
+        const isP1 = cs.position === '1'
+        return (
+          <div className="flex items-center gap-2">
+            <span
+              className={`font-display font-bold text-base leading-none tabular-nums ${
+                isP1 ? 'text-white' : 'text-graphite-300'
+              }`}
+            >
+              P{String(cs.position).padStart(2, '0')}
+            </span>
+            {isP1 && (
+              <span className="w-1.5 h-1.5 bg-rosso shrink-0" title="Constructors Championship Leader" />
+            )}
+          </div>
+        )
+      },
+    },
+    {
+      key: 'constructor',
+      header: 'CONSTRUCTOR',
+      sortable: true,
+      render: (cs) => (
+        <div className="flex flex-col py-0.5">
+          <span className="font-display font-bold text-sm text-white uppercase tracking-wide">
+            {cs.Constructor.name}
+          </span>
+          <span className="text-[10px] text-graphite-400 font-mono uppercase">
+            {cs.Constructor.nationality}
+          </span>
+        </div>
+      ),
+    },
+    {
+      key: 'gap',
+      header: 'GAP',
+      align: 'right',
+      render: (cs) => {
+        if (!leaderConstructor) return '—'
+        const gap = Number(leaderConstructor.points) - Number(cs.points)
+        return (
+          <span className="font-mono text-xs tabular-nums text-graphite-400">
+            {gap === 0 ? 'LEADER' : `-${gap} PTS`}
+          </span>
+        )
+      },
+    },
+    {
+      key: 'wins',
+      header: 'WINS',
+      align: 'center',
+      width: '80px',
+      render: (cs) => (
+        <span
+          className={`font-mono font-bold text-xs tabular-nums ${
+            Number(cs.wins) > 0 ? 'text-white' : 'text-graphite-400'
+          }`}
+        >
+          {cs.wins}
+        </span>
+      ),
+    },
+    {
+      key: 'points',
+      header: 'POINTS',
+      align: 'right',
+      width: '110px',
+      sortable: true,
+      render: (cs) => (
+        <span className="font-mono font-bold text-sm text-white tabular-nums">
+          {cs.points} <span className="text-[10px] text-graphite-400 font-normal">PTS</span>
+        </span>
+      ),
+    },
+    {
+      key: 'actions',
+      header: '',
+      align: 'right',
+      width: '60px',
+      render: (cs) =>
+        cs.Constructor.url ? (
+          <a
+            href={cs.Constructor.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-graphite-400 hover:text-white transition-colors"
+            title="Constructor Technical Record"
+          >
+            <ExternalLink className="w-3.5 h-3.5 ml-auto" />
+          </a>
+        ) : null,
+    },
+  ]
+
+  return (
+    <div className="min-h-screen bg-ink text-graphite-200 py-6">
+      {/* Standard Page Header Pattern */}
+      <PageHeader
+        eyebrow="FIA WORLD CHAMPIONSHIP // JOLPICA ERGAST LIVE API"
+        title="CHAMPIONSHIP STANDINGS"
+        subtitle="Official Drivers and Constructors World Championship points standings with gap-to-leader telemetry."
+        contextBadge={
+          provenance ? (
+            <DataProvenanceBadge
+              provenance={provenance}
+              title={`Season ${selectedSeason.toUpperCase()}`}
+            />
+          ) : undefined
+        }
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Season Selector */}
+          <Select
             value={selectedSeason}
             onChange={(e) => setSelectedSeason(e.target.value)}
-            className="bg-[#111111] border border-[#292929] rounded-none px-3 py-1.5 text-white font-mono text-xs focus:outline-none focus:border-[#E10600] cursor-pointer"
+            aria-label="Select Championship Season"
           >
             <option value="current">CURRENT SEASON (OFFICIAL FIA)</option>
             <option value="2024">2024 SEASON (FERRARI MONZA / MONACO WINS)</option>
@@ -68,233 +335,138 @@ export const StandingsView: React.FC = () => {
             <option value="2008">2008 SEASON (FERRARI 16TH WCC TITLE)</option>
             <option value="2007">2007 SEASON (KIMI RÄIKKÖNEN WDC)</option>
             <option value="2004">2004 SEASON (MICHAEL SCHUMACHER F2004)</option>
-          </select>
+          </Select>
 
-          <div className="flex rounded-none bg-[#111111] p-0.5 border border-[#292929] font-mono text-xs">
-            <button
-              onClick={() => setTab('drivers')}
-              className={`px-4 py-1.5 rounded-none font-bold uppercase transition-all ${
-                tab === 'drivers' ? 'bg-[#E10600] text-white' : 'text-[#858585] hover:text-white'
-              }`}
-            >
-              DRIVERS
-            </button>
-            <button
-              onClick={() => setTab('constructors')}
-              className={`px-4 py-1.5 rounded-none font-bold uppercase transition-all ${
-                tab === 'constructors' ? 'bg-[#E10600] text-white' : 'text-[#858585] hover:text-white'
-              }`}
-            >
-              CONSTRUCTORS
-            </button>
-          </div>
-
-          <button
-            onClick={() => loadStandings(selectedSeason)}
-            className="p-2 rounded-none bg-[#111111] border border-[#292929] text-[#858585] hover:text-white hover:border-[#E10600] transition"
-            title="Refresh Live Data"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-          </button>
-        </div>
-      </div>
-
-      {/* Provenance Metadata Badge */}
-      {provenance && (
-        <div className="max-w-7xl mx-auto mb-6">
-          <DataProvenanceBadge
-            provenance={provenance}
-            title={`Jolpica Ergast Ingestion // Season: ${selectedSeason.toUpperCase()}`}
+          {/* Standings Category Segmented Control */}
+          <SegmentedControl
+            options={[
+              { value: 'drivers', label: 'DRIVERS' },
+              { value: 'constructors', label: 'CONSTRUCTORS' },
+            ]}
+            value={tab}
+            onChange={(v) => setTab(v as 'drivers' | 'constructors')}
           />
-        </div>
-      )}
 
-      {/* Main Table */}
-      <div className="max-w-7xl mx-auto">
+          {/* Refresh Button */}
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => loadStandings(selectedSeason)}
+            isLoading={loading}
+            aria-label="Refresh live standings"
+          >
+            <RefreshCw className="w-3.5 h-3.5" />
+          </Button>
+        </div>
+      </PageHeader>
+
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+        {/* Stat Blocks Hero Strip: Leader, Margin, and Field Context */}
+        {!loading && !error && (
+          <div className="border-b border-white/[0.08] pb-6">
+            {tab === 'drivers' && leaderDriver ? (
+              <StatGrid columns={4}>
+                <StatBlock
+                  label="CHAMPIONSHIP LEADER"
+                  value={`${leaderDriver.Driver.givenName.toUpperCase()} ${leaderDriver.Driver.familyName.toUpperCase()}`}
+                  sublabel={leaderDriver.Constructors[0]?.name.toUpperCase()}
+                  size="sm"
+                />
+                <StatBlock
+                  label="TOTAL POINTS"
+                  value={leaderDriver.points}
+                  sublabel="Points Scored"
+                  size="md"
+                />
+                <StatBlock
+                  label="GAP TO P2"
+                  value={leaderGap > 0 ? `+${leaderGap}` : 'LEVEL'}
+                  sublabel={p2Driver ? `P2: ${p2Driver.Driver.familyName.toUpperCase()}` : ''}
+                  size="md"
+                />
+                <StatBlock
+                  label="CLASSIFIED DRIVERS"
+                  value={driverStandings.length}
+                  sublabel="Total Ranked Entrants"
+                  size="md"
+                />
+              </StatGrid>
+            ) : tab === 'constructors' && leaderConstructor ? (
+              <StatGrid columns={4}>
+                <StatBlock
+                  label="CONSTRUCTOR LEADER"
+                  value={leaderConstructor.Constructor.name.toUpperCase()}
+                  sublabel={leaderConstructor.Constructor.nationality.toUpperCase()}
+                  size="sm"
+                />
+                <StatBlock
+                  label="TOTAL POINTS"
+                  value={leaderConstructor.points}
+                  sublabel="Points Scored"
+                  size="md"
+                />
+                <StatBlock
+                  label="GAP TO P2"
+                  value={constructorGap > 0 ? `+${constructorGap}` : 'LEVEL'}
+                  sublabel={p2Constructor ? `P2: ${p2Constructor.Constructor.name.toUpperCase()}` : ''}
+                  size="md"
+                />
+                <StatBlock
+                  label="CLASSIFIED CONSTRUCTORS"
+                  value={constructorStandings.length}
+                  sublabel="Total Ranked Teams"
+                  size="md"
+                />
+              </StatGrid>
+            ) : null}
+          </div>
+        )}
+
+        {/* Data Presentation */}
         {loading ? (
-          <div className="rounded-none bg-[#0D0D0D] border border-[#222222] p-12 text-center font-mono">
-            <div className="w-6 h-6 border-2 border-[#E10600] border-t-transparent animate-spin mx-auto mb-3" />
-            <p className="text-[#858585] text-xs uppercase tracking-wider">
-              QUERYING AUTHENTIC FIA/JOLPICA DATA CLUSTER...
-            </p>
-          </div>
+          <TableSkeleton rows={12} />
         ) : error ? (
-          <div className="rounded-none bg-[#140808] border border-[#E10600] p-6 text-center font-mono text-[#E10600] text-xs uppercase">
-            <p>{error}</p>
-          </div>
+          <ErrorState
+            error={error}
+            detail="Failed to query official FIA Ergast standings cluster. Check network or retry."
+            onRetry={() => loadStandings(selectedSeason)}
+          />
         ) : tab === 'drivers' ? (
           driverStandings.length === 0 ? (
-            <div className="rounded-none bg-[#0D0D0D] border border-[#222222] p-12 text-center font-mono text-[#858585]">
-              <p className="font-bold text-white mb-1 uppercase">NO STANDINGS DATA AVAILABLE</p>
-              <p className="text-xs text-[#666666]">No driver records returned for the requested season.</p>
-            </div>
+            <EmptyState
+              title="NO DRIVER STANDINGS"
+              message="No driver classification records returned for the requested season."
+              actionLabel="QUERY CURRENT SEASON"
+              onAction={() => setSelectedSeason('current')}
+            />
           ) : (
-            <div className="rounded-none bg-[#0B0D14] border border-[#292929] shadow-2xl overflow-x-auto">
-              <table className="w-full text-left font-mono text-xs border-collapse">
-                <thead>
-                  <tr className="bg-[#111111] border-b border-[#292929] text-[#858585] text-[10px] uppercase">
-                    <th className="py-3 px-4 w-16">POS</th>
-                    <th className="py-3 px-4">DRIVER</th>
-                    <th className="py-3 px-4">CONSTRUCTOR</th>
-                    <th className="py-3 px-4 text-center">WINS</th>
-                    <th className="py-3 px-4 text-right">POINTS</th>
-                    <th className="py-3 px-4 text-right">PROFILE</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#1C1F2B]">
-                  {driverStandings.map((ds) => {
-                    const id = ds.Driver.driverId.toLowerCase()
-                    const num = ds.Driver.permanentNumber
-                    const code = ds.Driver.code?.toUpperCase()
-                    const isLeclerc = id.includes('leclerc') || num === '16' || code === 'LEC'
-                    const isHamilton = id.includes('hamilton') || num === '44' || code === 'HAM'
-                    const isFerrari = isLeclerc || isHamilton || ds.Constructors.some(
-                      (c) => c.constructorId.toLowerCase() === 'ferrari'
-                    )
-
-                    return (
-                      <tr
-                        key={ds.Driver.driverId}
-                        className={`hover:bg-[#131622] transition-colors ${
-                          isLeclerc || isHamilton
-                            ? 'bg-[#150D10] border-l-2 border-l-[#E10600]'
-                            : isFerrari
-                            ? 'bg-[#130E0F] border-l-2 border-l-[#E10600]/60'
-                            : ''
-                        }`}
-                      >
-                        <td className="py-3.5 px-4 font-mono font-bold text-sm text-white tabular-nums">
-                          P{ds.position}
-                        </td>
-                        <td className="py-3.5 px-4">
-                          <div className="flex items-center gap-2.5">
-                            <span
-                              className="w-2.5 h-2.5 rounded-none shrink-0"
-                              style={{ backgroundColor: isFerrari ? '#E10600' : '#4A5568' }}
-                            />
-                            <div>
-                              <div className="flex items-center gap-2">
-                                <span className="font-display font-bold text-sm uppercase text-white tracking-wide">
-                                  {ds.Driver.givenName} {ds.Driver.familyName}
-                                </span>
-                                {isLeclerc && (
-                                  <span className="px-1.5 py-0.2 rounded-none bg-[#E10600] text-white text-[9px] font-mono font-black tracking-wider">
-                                    #16 SF-24
-                                  </span>
-                                )}
-                                {isHamilton && (
-                                  <span className="px-1.5 py-0.2 rounded-none bg-[#E10600] text-white text-[9px] font-mono font-black tracking-wider">
-                                    #44 SF-24
-                                  </span>
-                                )}
-                              </div>
-                              <span className="text-[10px] text-[#858585]">
-                                {ds.Driver.code ? `[${ds.Driver.code}]` : ''} #{ds.Driver.permanentNumber || (isLeclerc ? '16' : isHamilton ? '44' : 'N/A')} // {ds.Driver.nationality.toUpperCase()}
-                              </span>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="py-3.5 px-4 text-[#D8D8D8]">
-                          {isLeclerc || isHamilton ? (
-                            <span className="text-[#E10600] font-bold">SCUDERIA FERRARI</span>
-                          ) : (
-                            ds.Constructors.map((c) => c.name.toUpperCase()).join(' / ')
-                          )}
-                        </td>
-                        <td className="py-3.5 px-4 text-center text-[#FED500] font-bold tabular-nums">
-                          {ds.wins}
-                        </td>
-                        <td className="py-3.5 px-4 text-right font-mono font-black text-sm text-white tabular-nums">
-                          {ds.points} PTS
-                        </td>
-                        <td className="py-3.5 px-4 text-right">
-                          {ds.Driver.url && (
-                            <a
-                              href={ds.Driver.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none bg-[#111111] border border-[#292929] text-[10px] text-[#858585] hover:text-white hover:border-[#E10600] transition"
-                            >
-                              <span>BIO</span>
-                              <ExternalLink className="w-2.5 h-2.5" />
-                            </a>
-                          )}
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
+            <DataTable
+              columns={driverColumns}
+              data={driverStandings}
+              keyExtractor={(item) => item.Driver.driverId}
+              teamColorExtractor={(item) => {
+                const teamId = item.Constructors[0]?.constructorId.toLowerCase() || ''
+                return TEAM_COLORS[teamId] || '#5A5A62'
+              }}
+            />
           )
         ) : constructorStandings.length === 0 ? (
-          <div className="rounded-none bg-[#0D0D0D] border border-[#222222] p-12 text-center font-mono text-[#858585]">
-            <p className="font-bold text-white mb-1 uppercase">NO STANDINGS DATA AVAILABLE</p>
-            <p className="text-xs text-[#666666]">No constructor records returned for the requested season.</p>
-          </div>
+          <EmptyState
+            title="NO CONSTRUCTOR STANDINGS"
+            message="No constructor classification records returned for the requested season."
+            actionLabel="QUERY CURRENT SEASON"
+            onAction={() => setSelectedSeason('current')}
+          />
         ) : (
-          <div className="rounded-none bg-[#0B0D14] border border-[#292929] shadow-2xl overflow-x-auto">
-            <table className="w-full text-left font-mono text-xs border-collapse">
-              <thead>
-                <tr className="bg-[#111111] border-b border-[#292929] text-[#858585] text-[10px] uppercase">
-                  <th className="py-3 px-4 w-16">POS</th>
-                  <th className="py-3 px-4">CONSTRUCTOR</th>
-                  <th className="py-3 px-4">NATIONALITY</th>
-                  <th className="py-3 px-4 text-center">WINS</th>
-                  <th className="py-3 px-4 text-right">POINTS</th>
-                  <th className="py-3 px-4 text-right">ARCHIVE</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#1C1F2B]">
-                {constructorStandings.map((cs) => {
-                  const isFerrari = cs.Constructor.constructorId.toLowerCase() === 'ferrari'
-                  return (
-                    <tr
-                      key={cs.Constructor.constructorId}
-                      className={`hover:bg-[#131622] transition-colors ${
-                        isFerrari ? 'bg-[#150D10] border-l-2 border-l-[#E10600]' : ''
-                      }`}
-                    >
-                      <td className="py-3.5 px-4 font-mono font-bold text-sm text-white tabular-nums">
-                        P{cs.position}
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-2.5">
-                          <span
-                            className="w-2.5 h-2.5 rounded-none shrink-0"
-                            style={{ backgroundColor: isFerrari ? '#E10600' : '#4A5568' }}
-                          />
-                          <span className="font-display font-bold text-sm text-white uppercase tracking-wide">
-                            {cs.Constructor.name}
-                          </span>
-                        </div>
-                      </td>
-                      <td className="py-3.5 px-4 text-[#858585] uppercase">{cs.Constructor.nationality}</td>
-                      <td className="py-3.5 px-4 text-center text-[#FED500] font-bold tabular-nums">
-                        {cs.wins}
-                      </td>
-                      <td className="py-3.5 px-4 text-right font-mono font-black text-sm text-white tabular-nums">
-                        {cs.points} PTS
-                      </td>
-                      <td className="py-3.5 px-4 text-right">
-                        {cs.Constructor.url && (
-                          <a
-                            href={cs.Constructor.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none bg-[#111111] border border-[#292929] text-[10px] text-[#858585] hover:text-white hover:border-[#E10600] transition"
-                          >
-                            <span>RECORD</span>
-                            <ExternalLink className="w-2.5 h-2.5" />
-                          </a>
-                        )}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            columns={constructorColumns}
+            data={constructorStandings}
+            keyExtractor={(item) => item.Constructor.constructorId}
+            teamColorExtractor={(item) => {
+              const teamId = item.Constructor.constructorId.toLowerCase()
+              return TEAM_COLORS[teamId] || '#5A5A62'
+            }}
+          />
         )}
       </div>
     </div>
