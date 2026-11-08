@@ -8,7 +8,6 @@ import {
   StreamHealthStatus,
 } from '../../services/streamingProviderService'
 import { openf1LiveClient } from '../../services/openf1LiveClient'
-import ShinyText from '../reactbits/ShinyText'
 import {
   Tv,
   Check,
@@ -156,34 +155,36 @@ export const AdminDashboardView: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#080808] text-[#F5F5F5] pt-20 pb-16 px-4 sm:px-6 lg:px-8 font-mono">
+    <div className="min-h-screen bg-[var(--ink)] text-white pt-20 pb-16 px-4 sm:px-6 lg:px-8 font-mono select-none">
       {/* Editorial Header */}
-      <div className="max-w-7xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#292929] pb-4">
+      <div className="max-w-7xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
             <span className="font-mono text-[10px] text-emerald-400 font-bold uppercase tracking-widest">
-              ROLE: AUTHENTICATED ADMINISTRATOR // COMMAND CONSOLE
+              ROLE: AUTHENTICATED ADMINISTRATOR // CONSOLE
             </span>
           </div>
-          <h1 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-white flex items-center gap-3">
-            PLATFORM <ShinyText text="ADMIN COMMAND CENTRE" speed={2.5} className="text-[#E10600]" />
+          <h1 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-white flex items-center gap-3">
+            PLATFORM <span className="text-[var(--rosso)]">ADMIN COMMAND CENTRE</span>
           </h1>
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex rounded-none bg-[#111111] p-1 border border-[#292929] font-mono text-xs">
+        <div className="flex bg-[var(--graphite-800)] p-0.5 border border-white/10 font-mono text-xs">
           <button
             onClick={() => setActiveTab('stream')}
-            className={`px-4 py-1.5 rounded-none font-bold uppercase transition-all ${
-              activeTab === 'stream' ? 'bg-[#E10600] text-white' : 'text-[#858585] hover:text-white'
+            className={`px-4 py-1.5 font-bold uppercase transition-all border ${
+              activeTab === 'stream' ? 'bg-[var(--rosso)] text-white border-[var(--rosso)]' : 'border-transparent text-[var(--graphite-400)] hover:text-white'
             }`}
           >
             BROADCAST CONFIG
           </button>
           <button
             onClick={() => setActiveTab('articles')}
-            className={`px-4 py-1.5 rounded-none font-bold uppercase transition-all ${
+            className={`px-4 py-1.5 font-bold uppercase transition-all border ${
+              activeTab === 'articles' ? 'bg-[var(--rosso)] text-white border-[var(--rosso)]' : 'border-transparent text-[var(--graphite-400)] hover:text-white'
+            }`}
               activeTab === 'articles' ? 'bg-[#E10600] text-white' : 'text-[#858585] hover:text-white'
             }`}
           >

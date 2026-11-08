@@ -3,7 +3,6 @@ import { motion } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import { Heart, Flag, Award, Sparkles, User, ShieldCheck, Download, Flame } from 'lucide-react'
 import DecryptedText from '../reactbits/DecryptedText'
-import ShinyText from '../reactbits/ShinyText'
 import Magnet from '../reactbits/Magnet'
 import TifosiPassportModal from './TifosiPassportModal'
 
@@ -58,8 +57,8 @@ export const TifosiWall: React.FC = () => {
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-wider text-white uppercase mb-3">
-            TIFOSI WALL OF <ShinyText text="SCARLET PASSION" color="#FED500" shineColor="#FFFFFF" />
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-white uppercase mb-3">
+            TIFOSI WALL OF <span className="text-[var(--rosso)]">SCARLET PASSION</span>
           </h2>
 
           <p className="max-w-2xl text-white/60 font-sans text-sm sm:text-base">

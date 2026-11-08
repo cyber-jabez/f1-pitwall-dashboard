@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
-import ShinyText from '../reactbits/ShinyText'
-import Magnet from '../reactbits/Magnet'
-import { Trophy, Award, Flag, Flame, ChevronRight } from 'lucide-react'
+import { PageHeader } from '../shell/PageHeader'
+import { Trophy, Award } from 'lucide-react'
 
 export const HistoryView: React.FC = () => {
   const [selectedDecade, setSelectedDecade] = useState('2000s')
@@ -11,10 +10,10 @@ export const HistoryView: React.FC = () => {
     { year: 2023, driver: 'Max Verstappen', team: 'Red Bull Racing' },
     { year: 2022, driver: 'Max Verstappen', team: 'Red Bull Racing' },
     { year: 2021, driver: 'Max Verstappen', team: 'Red Bull Racing' },
-    { year: 2020, driver: 'Lewis Hamilton', team: 'Mercedes' },
-    { year: 2019, driver: 'Lewis Hamilton', team: 'Mercedes' },
-    { year: 2018, driver: 'Lewis Hamilton', team: 'Mercedes' },
-    { year: 2017, driver: 'Lewis Hamilton', team: 'Mercedes' },
+    { year: 2020, driver: 'Lewis Hamilton', team: 'Mercedes-AMG' },
+    { year: 2019, driver: 'Lewis Hamilton', team: 'Mercedes-AMG' },
+    { year: 2018, driver: 'Lewis Hamilton', team: 'Mercedes-AMG' },
+    { year: 2017, driver: 'Lewis Hamilton', team: 'Mercedes-AMG' },
     { year: 2007, driver: 'Kimi Räikkönen', team: 'Scuderia Ferrari', isFerrari: true },
     { year: 2004, driver: 'Michael Schumacher', team: 'Scuderia Ferrari', isFerrari: true },
     { year: 2003, driver: 'Michael Schumacher', team: 'Scuderia Ferrari', isFerrari: true },
@@ -25,7 +24,7 @@ export const HistoryView: React.FC = () => {
     { year: 1977, driver: 'Niki Lauda', team: 'Scuderia Ferrari', isFerrari: true },
     { year: 1975, driver: 'Niki Lauda', team: 'Scuderia Ferrari', isFerrari: true },
     { year: 1964, driver: 'John Surtees', team: 'Scuderia Ferrari', isFerrari: true },
-    { year: 1961, driver: 'Phil Hill', team: 'Scuderia Ferrari', isFerrari: true },
+    { year: 1961, driver: 'Phil Hill', driverNationality: 'USA', team: 'Scuderia Ferrari', isFerrari: true },
     { year: 1958, driver: 'Mike Hawthorn', team: 'Scuderia Ferrari', isFerrari: true },
     { year: 1956, driver: 'Juan Manuel Fangio', team: 'Ferrari', isFerrari: true },
     { year: 1953, driver: 'Alberto Ascari', team: 'Ferrari', isFerrari: true },
@@ -43,66 +42,80 @@ export const HistoryView: React.FC = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-[#06070A] text-white pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-      {/* Header */}
-      <div className="max-w-7xl mx-auto mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-ferrari-border/70 pb-4">
-        <div>
-          <span className="font-mono text-xs text-white/50 uppercase tracking-widest block mb-1">
-            MOTORSPORT HISTORICAL ARCHIVE // 1950 - 2026
-          </span>
-          <h1 className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight text-white flex items-center gap-3">
-            F1 & FERRARI <ShinyText text="HALL OF FAME & RECORDS" speed={2.5} className="text-ferrari-yellow" />
-          </h1>
-        </div>
-      </div>
+    <div className="min-h-screen bg-[var(--ink)] text-white select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <PageHeader
+          title="HISTORICAL ARCHIVE & RECORDS"
+          subtitle="MOTORSPORT HALL OF FAME // 1950 - 2026 PINNACLE CHRONOLOGY"
+          context={
+            <div className="flex items-center gap-2 text-xs font-mono text-[var(--graphite-400)]">
+              <Trophy className="w-3.5 h-3.5 text-[var(--rosso)]" />
+              <span>76 SEASONS OF WORLD CHAMPIONSHIPS</span>
+            </div>
+          }
+        />
 
-      <div className="max-w-7xl mx-auto flex flex-col gap-12">
-        {/* All-Time Records Grid */}
-        <div>
-          <h2 className="font-display font-black text-xl text-white uppercase mb-4 flex items-center gap-2">
-            <Trophy className="w-5 h-5 text-ferrari-yellow" />
-            ALL-TIME FORMULA ONE PINNACLE RECORDS
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {records.map((rec) => (
-              <div
-                key={rec.title}
-                className={`p-5 rounded-2xl border flex flex-col justify-between ${
-                  rec.isFerrari
-                    ? 'bg-gradient-to-br from-[#200505] to-[#0A0C12] border-ferrari-red/60 shadow-[0_0_20px_rgba(255,40,0,0.3)]'
-                    : 'bg-[#0B0D14] border-white/10'
-                }`}
-              >
-                <span className="font-mono text-[10px] text-white/40 uppercase mb-2">{rec.title}</span>
-                <span className="font-display font-black text-2xl text-white uppercase mb-1">{rec.stat}</span>
-                <span className="font-mono text-xs text-ferrari-yellow">{rec.holder}</span>
-              </div>
-            ))}
+        <div className="flex flex-col gap-10">
+          {/* All-Time Records Grid */}
+          <div>
+            <div className="flex items-center gap-2 mb-4 border-b border-white/10 pb-2">
+              <Trophy className="w-4 h-4 text-[var(--rosso)]" />
+              <h2 className="font-display font-bold text-lg text-white uppercase tracking-wider">
+                ALL-TIME FORMULA ONE PINNACLE RECORDS
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {records.map((rec) => (
+                <div
+                  key={rec.title}
+                  className={`p-5 border flex flex-col justify-between ${
+                    rec.isFerrari
+                      ? 'bg-[var(--graphite-900)] border-[var(--rosso)] border-l-2 border-l-[var(--rosso)]'
+                      : 'bg-[var(--graphite-900)] border-white/10'
+                  }`}
+                >
+                  <span className="font-mono text-[10px] text-[var(--graphite-400)] uppercase mb-2">{rec.title}</span>
+                  <span className="font-display font-extrabold text-2xl text-white uppercase mb-1 tabular-nums">{rec.stat}</span>
+                  <span className="font-mono text-xs text-[var(--rosso)]">{rec.holder}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* World Champions Chronology */}
-        <div className="rounded-3xl bg-[#0B0D14] border border-white/10 p-6 shadow-2xl">
-          <h2 className="font-display font-black text-xl text-white uppercase mb-4 flex items-center gap-2">
-            <Award className="w-5 h-5 text-emerald-400" />
-            WORLD DRIVERS CHAMPIONS CHRONOLOGY
-          </h2>
+          {/* World Champions Chronology */}
+          <div className="bg-[var(--graphite-900)] border border-white/10 p-6">
+            <div className="flex items-center gap-2 mb-4 border-b border-white/10 pb-3">
+              <Award className="w-4 h-4 text-emerald-400" />
+              <h2 className="font-display font-bold text-lg text-white uppercase tracking-wider">
+                WORLD DRIVERS CHAMPIONS CHRONOLOGY
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {champions.map((c) => (
-              <div
-                key={c.year}
-                className={`p-3.5 rounded-xl border flex items-center justify-between font-mono text-xs ${
-                  c.isFerrari
-                    ? 'bg-gradient-to-r from-ferrari-red/20 to-[#0F1118] border-ferrari-red/50 text-white font-bold'
-                    : 'bg-[#0E1119] border-white/5 text-white/80'
-                }`}
-              >
-                <span className="font-display font-black text-sm text-ferrari-yellow">{c.year}</span>
-                <span className="font-bold text-white">{c.driver}</span>
-                <span className="text-[10px] text-white/40 truncate max-w-[100px]">{c.team}</span>
-              </div>
-            ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 font-mono text-xs">
+              {champions.map((c) => (
+                <div
+                  key={c.year}
+                  className={`p-3 border flex items-center justify-between transition-colors ${
+                    c.isFerrari
+                      ? 'bg-[var(--graphite-800)] border-[var(--rosso)]/60 border-l-2 border-l-[var(--rosso)] text-white font-bold'
+                      : 'bg-[var(--graphite-800)]/60 border-white/10 text-[var(--graphite-300)]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-display font-extrabold text-base text-[var(--yellow)] tabular-nums">{c.year}</span>
+                    <div>
+                      <span className="font-bold text-white uppercase block">{c.driver}</span>
+                      <span className="text-[10px] text-[var(--graphite-400)]">{c.team}</span>
+                    </div>
+                  </div>
+                  {c.isFerrari && (
+                    <span className="px-1.5 py-0.2 bg-[var(--rosso)] text-white text-[8px] font-bold uppercase">
+                      FERRARI
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -111,4 +124,3 @@ export const HistoryView: React.FC = () => {
 }
 
 export default HistoryView
-

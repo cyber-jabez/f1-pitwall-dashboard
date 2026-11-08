@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Flame, Shield, Zap, Sparkles, ChevronRight, X, Compass, Cpu, Gauge } from 'lucide-react'
 import SpotlightCard from '../reactbits/SpotlightCard'
-import ShinyText from '../reactbits/ShinyText'
 import DecryptedText from '../reactbits/DecryptedText'
 
 interface Hypercar {
@@ -163,8 +162,8 @@ export const HypercarsShowcase: React.FC = () => {
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-wider text-white uppercase mb-3">
-            FLAGSHIPS & <ShinyText text="RACE LEGENDS" color="#FED500" shineColor="#FFFFFF" />
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-white uppercase mb-3">
+            FLAGSHIPS & <span className="text-[var(--rosso)]">RACE LEGENDS</span>
           </h2>
 
           <p className="max-w-2xl text-white/60 font-sans text-sm sm:text-base">

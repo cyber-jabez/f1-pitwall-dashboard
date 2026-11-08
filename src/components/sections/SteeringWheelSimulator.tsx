@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { FerrariAudioEngine } from '../audio/WebAudioEngine'
 import StarBorder from '../reactbits/StarBorder'
-import ShinyText from '../reactbits/ShinyText'
 import Magnet from '../reactbits/Magnet'
 import { Zap, Radio, Volume2, Shield, Activity, BatteryCharging, ChevronLeft, ChevronRight, Sliders } from 'lucide-react'
 
@@ -115,8 +114,8 @@ export const SteeringWheelSimulator: React.FC<SteeringWheelSimulatorProps> = ({ 
               SCUDERIA SF-24 COCKPIT CONTROLS
             </span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-display font-black uppercase tracking-tight text-white mb-3">
-            INTERACTIVE F1 <ShinyText text="STEERING WHEEL" speed={2.5} className="text-ferrari-yellow" />
+          <h2 className="text-3xl sm:text-5xl font-display font-extrabold uppercase tracking-tight text-white mb-3">
+            INTERACTIVE F1 <span className="text-[var(--rosso)]">STEERING WHEEL</span>
           </h2>
           <p className="text-white/60 max-w-2xl mx-auto text-sm sm:text-base font-sans">
             Take full command of the Scuderia Ferrari Formula 1 steering wheel. Pull the carbon paddle shifters, deploy 120kW of MGU-K overtake battery power, flip DRS, and communicate with the pit wall.

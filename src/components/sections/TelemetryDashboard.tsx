@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Activity, Gauge, Zap, Wind, Radio, Shield, ExternalLink, ChevronRight } from 'lucide-react'
 import { openf1LiveClient, type LiveStatusState } from '../../services/openf1LiveClient'
-import ShinyText from '../reactbits/ShinyText'
 import Magnet from '../reactbits/Magnet'
 
 export const TelemetryDashboard: React.FC = () => {
@@ -29,8 +28,8 @@ export const TelemetryDashboard: React.FC = () => {
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-wider text-white uppercase mb-3">
-            TELEMETRY <ShinyText text="INTELLIGENCE RADAR" color="#FF2800" shineColor="#FED500" />
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-white uppercase mb-3">
+            TELEMETRY <span className="text-[var(--rosso)]">INTELLIGENCE RADAR</span>
           </h2>
 
           <p className="max-w-2xl text-white/60 font-sans text-sm sm:text-base">

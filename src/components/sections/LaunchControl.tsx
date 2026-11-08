@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import { Zap, Trophy, Timer, AlertCircle, Play, RotateCcw, Flame } from 'lucide-react'
 import { FerrariAudioEngine } from '../audio/WebAudioEngine'
-import ShinyText from '../reactbits/ShinyText'
 import DecryptedText from '../reactbits/DecryptedText'
 
 interface LaunchControlProps {
@@ -128,8 +127,8 @@ export const LaunchControl: React.FC<LaunchControlProps> = ({ audioEngine }) => 
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-wider text-white uppercase mb-2">
-            FORMULA 1 <ShinyText text="LAUNCH CONTROL" color="#FED500" shineColor="#FFFFFF" />
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-white uppercase mb-2">
+            FORMULA 1 <span className="text-[var(--rosso)]">LAUNCH CONTROL</span>
           </h2>
 
           <p className="max-w-xl text-white/60 font-sans text-xs sm:text-sm">

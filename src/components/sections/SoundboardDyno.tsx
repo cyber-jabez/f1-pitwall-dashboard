@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Flame, Gauge, Radio, Volume2, Sparkles, AlertTriangle, Zap, Activity, Wind } from 'lucide-react'
 import { FerrariAudioEngine } from '../audio/WebAudioEngine'
-import ShinyText from '../reactbits/ShinyText'
 import DecryptedText from '../reactbits/DecryptedText'
 import StarBorder from '../reactbits/StarBorder'
 
@@ -154,8 +153,8 @@ export const SoundboardDyno: React.FC<SoundboardDynoProps> = ({ audioEngine, isM
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-wider text-white uppercase mb-3">
-            SOUND OF <ShinyText text="THE V12 OPERA" color="#FF2800" shineColor="#FED500" />
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-white uppercase mb-3">
+            SOUND OF <span className="text-[var(--rosso)]">THE V12 OPERA</span>
           </h2>
 
           <p className="max-w-2xl text-white/60 font-sans text-sm sm:text-base">
