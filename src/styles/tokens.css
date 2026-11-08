@@ -1,0 +1,64 @@
+:root {
+  /* Surface & Base Tokens */
+  --black: #000000;
+  --ink: #0A0A0B;
+  --graphite-900: #111113;
+  --graphite-800: #17171A;
+  --graphite-700: #212125;
+  --graphite-600: #2C2C31;
+  --graphite-400: #5A5A62;
+  --graphite-300: #8A8A93;
+  --graphite-200: #B4B4BC;
+  --white: #FFFFFF;
+  --paper: #F4F4F2;
+
+  /* Primary Ferrari Racing Red (Strictly controlled, <= 5% screen area) */
+  --rosso: #DC0000;
+  --rosso-bright: #FF2A1F;
+  --rosso-deep: #8F0000;
+
+  /* Semantic Data Colors (Used exclusively for data state & meaning) */
+  --purple: #B14AED;
+  --green: #2EDB7A;
+  --yellow: #F5C400;
+  --blue: #3D8BFF;
+
+  /* Geometry & Radii */
+  --radius-0: 0px;
+  --radius-1: 2px;
+
+  /* Borders: Hairline precision */
+  --border-subtle: 1px solid rgba(255, 255, 255, 0.08);
+  --border-emphasis: 1px solid rgba(255, 255, 255, 0.16);
+  --border-active: 2px solid var(--rosso);
+
+  /* Shadows: Single overlay shadow for modals only */
+  --shadow-overlay: 0 24px 48px rgba(0, 0, 0, 0.6);
+
+  /* Spacing Scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Typography */
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+
+  /* Type Scale */
+  --type-display-xl: 96px;
+  --type-display-lg: 64px;
+  --type-display-md: 40px;
+  --type-h1: 32px;
+  --type-h2: 24px;
+  --type-h3: 18px;
+  --type-body: 14px;
+  --type-small: 12px;
+  --type-micro: 11px;
+}

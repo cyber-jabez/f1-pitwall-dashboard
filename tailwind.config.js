@@ -7,18 +7,34 @@ export default {
   theme: {
     borderRadius: {
       none: '0px',
-      sm: '0px',
       DEFAULT: '0px',
-      md: '0px',
-      lg: '0px',
-      xl: '0px',
-      '2xl': '0px',
-      '3xl': '0px',
-      full: '0px',
-      dot: '9999px',
+      '0': '0px',
+      '1': '2px',
+      sm: '2px',
+      full: '9999px',
     },
     extend: {
       colors: {
+        ink: '#0A0A0B',
+        graphite: {
+          900: '#111113',
+          800: '#17171A',
+          700: '#212125',
+          600: '#2C2C31',
+          400: '#5A5A62',
+          300: '#8A8A93',
+          200: '#B4B4BC',
+        },
+        paper: '#F4F4F2',
+        rosso: {
+          DEFAULT: '#DC0000',
+          bright: '#FF2A1F',
+          deep: '#8F0000',
+        },
+        f1purple: '#B14AED',
+        f1green: '#2EDB7A',
+        f1yellow: '#F5C400',
+        f1blue: '#3D8BFF',
         ferrari: {
           red: '#E10600',
           darkRed: '#B30500',
@@ -44,8 +60,8 @@ export default {
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
-        display: ['Barlow Condensed', 'Montserrat', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'JetBrains Mono', 'monospace'],
+        display: ['Barlow Condensed', 'sans-serif'],
       },
       animation: {
         'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
