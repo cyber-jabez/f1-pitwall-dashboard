@@ -145,6 +145,15 @@ declare module 'lucide-react' {
   export const Star: LucideIcon
   export const Key: LucideIcon
   export const EyeOff: LucideIcon
+  export const Menu: LucideIcon
+  export const CloudRain: LucideIcon
+  export const GitCompare: LucideIcon
+  export const Newspaper: LucideIcon
+  export const ArrowRight: LucideIcon
+  export const ArrowUpRight: LucideIcon
+  export const CircleDot: LucideIcon
+  export const Columns: LucideIcon
+  export const Square: LucideIcon
 
   const allIcons: Record<string, LucideIcon>
   export default allIcons

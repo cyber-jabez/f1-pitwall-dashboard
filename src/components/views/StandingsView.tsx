@@ -91,9 +91,8 @@ export const StandingsView: React.FC = () => {
         return (
           <div className="flex items-center gap-2">
             <span
-              className={`font-display font-bold text-base leading-none tabular-nums ${
-                isP1 ? 'text-white' : 'text-graphite-300'
-              }`}
+              className={`font-display font-bold text-base leading-none tabular-nums ${isP1 ? 'text-white' : 'text-graphite-300'
+                }`}
             >
               P{String(ds.position).padStart(2, '0')}
             </span>
@@ -165,9 +164,8 @@ export const StandingsView: React.FC = () => {
       width: '80px',
       render: (ds) => (
         <span
-          className={`font-mono font-bold text-xs tabular-nums ${
-            Number(ds.wins) > 0 ? 'text-white' : 'text-graphite-400'
-          }`}
+          className={`font-mono font-bold text-xs tabular-nums ${Number(ds.wins) > 0 ? 'text-white' : 'text-graphite-400'
+            }`}
         >
           {ds.wins}
         </span>
@@ -216,9 +214,8 @@ export const StandingsView: React.FC = () => {
         return (
           <div className="flex items-center gap-2">
             <span
-              className={`font-display font-bold text-base leading-none tabular-nums ${
-                isP1 ? 'text-white' : 'text-graphite-300'
-              }`}
+              className={`font-display font-bold text-base leading-none tabular-nums ${isP1 ? 'text-white' : 'text-graphite-300'
+                }`}
             >
               P{String(cs.position).padStart(2, '0')}
             </span>
@@ -265,9 +262,8 @@ export const StandingsView: React.FC = () => {
       width: '80px',
       render: (cs) => (
         <span
-          className={`font-mono font-bold text-xs tabular-nums ${
-            Number(cs.wins) > 0 ? 'text-white' : 'text-graphite-400'
-          }`}
+          className={`font-mono font-bold text-xs tabular-nums ${Number(cs.wins) > 0 ? 'text-white' : 'text-graphite-400'
+            }`}
         >
           {cs.wins}
         </span>

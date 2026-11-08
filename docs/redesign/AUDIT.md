@@ -95,3 +95,4 @@
 3. **Flagship Data Table:** Build a shared high-density `DataTable` component with sticky headers, 3px team bars, display-type positions, right-aligned tabular numbers, and keyboard navigation.
 4. **Editorial & Engineering Typography:** Adopt "Barlow Condensed" / "Inter" / "IBM Plex Mono" with strict hierarchical scales. Remove all `ShinyText` gradient washes.
 5. **View-by-View Refactoring:** Systematically apply the design tokens and shared components across all 15 routes.
+

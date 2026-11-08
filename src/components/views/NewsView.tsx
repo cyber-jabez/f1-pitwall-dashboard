@@ -4,7 +4,7 @@ import { DataProvenanceBadge } from '../ui/DataProvenanceBadge'
 import { createProvenance } from '../../services/dataProvenance'
 import { PageHeader } from '../shell/PageHeader'
 import { Badge } from '../common/Badge'
-import { Clock, X, User, Newspaper, ArrowRight, ExternalLink } from 'lucide-react'
+import { Clock, X, User, Newspaper, ArrowRight } from 'lucide-react'
 
 export const NewsView: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All')
@@ -29,7 +29,7 @@ export const NewsView: React.FC = () => {
   }, [activeArticle])
 
   const newsProvenance = createProvenance(
-    'Scuderia Ferrari & FIA Press Office',
+    'Scuderia Ferrari Official',
     'https://www.ferrari.com/en-EN/formula1/articles',
     'HISTORICAL',
     'OFFICIALLY_VERIFIED'

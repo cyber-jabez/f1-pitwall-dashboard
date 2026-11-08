@@ -2,7 +2,7 @@ import React from 'react'
 
 export interface BadgeProps {
   children?: React.ReactNode
-  variant?: 'default' | 'rosso' | 'green' | 'yellow' | 'purple' | 'blue' | 'outline'
+  variant?: 'default' | 'rosso' | 'green' | 'yellow' | 'purple' | 'blue' | 'outline' | 'neutral'
   size?: 'sm' | 'md'
   className?: string
 }
@@ -20,6 +20,7 @@ export const Badge: React.FC<BadgeProps> = ({
 
   const variantStyles = {
     default: 'bg-graphite-800 text-graphite-300 border border-white/[0.08]',
+    neutral: 'bg-graphite-800 text-graphite-300 border border-white/[0.08]',
     rosso: 'bg-rosso-deep/40 text-rosso-bright border border-rosso/40',
     green: 'bg-[#2EDB7A]/15 text-[#2EDB7A] border border-[#2EDB7A]/30',
     yellow: 'bg-[#F5C400]/15 text-[#F5C400] border border-[#F5C400]/30',

@@ -98,3 +98,4 @@ export const StatGrid: React.FC<StatGridProps> = ({
 }
 
 export default StatBlock
+

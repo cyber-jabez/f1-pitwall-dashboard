@@ -145,3 +145,4 @@ Hairline top rule (`--border-subtle`), 12-column grid, official copyright and FI
    - Skeleton Loaders: Flat rectangular bars with slow horizontal sweep (no round circles).
    - Empty States: Direct, informative sentence with action button to resolve.
    - Error States: Plain description of what failed and why, with a one-click Retry button.
+

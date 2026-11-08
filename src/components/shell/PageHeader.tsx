@@ -5,6 +5,7 @@ export interface PageHeaderProps {
   subtitle?: string
   eyebrow?: string
   contextBadge?: React.ReactNode
+  context?: React.ReactNode
   children?: React.ReactNode
 }
 
@@ -13,8 +14,10 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
   subtitle,
   eyebrow,
   contextBadge,
+  context,
   children,
 }) => {
+  const rightContent = context ?? contextBadge ?? children
   return (
     <header className="w-full border-b border-white/[0.08] pb-5 mb-8">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -37,10 +40,9 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
         </div>
 
         {/* Right: Key Context & Controls */}
-        {(contextBadge || children) && (
+        {rightContent && (
           <div className="flex flex-wrap items-center gap-3 shrink-0 font-mono text-xs">
-            {contextBadge}
-            {children}
+            {rightContent}
           </div>
         )}
       </div>

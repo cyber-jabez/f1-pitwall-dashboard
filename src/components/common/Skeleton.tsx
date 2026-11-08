@@ -39,3 +39,4 @@ export const TableSkeleton: React.FC<{ rows?: number }> = ({ rows = 10 }) => {
 }
 
 export default Skeleton
+

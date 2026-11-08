@@ -169,11 +169,10 @@ export const TelemetryCompareView: React.FC = () => {
                 setDriverAId('max-verstappen')
                 setDriverBId('lewis-hamilton')
               }}
-              className={`px-3 py-1.5 border text-xs font-bold font-mono transition-colors ${
-                driverAId === 'max-verstappen' && driverBId === 'lewis-hamilton'
+              className={`px-3 py-1.5 border text-xs font-bold font-mono transition-colors ${driverAId === 'max-verstappen' && driverBId === 'lewis-hamilton'
                   ? 'bg-[var(--rosso)]/15 border-[var(--rosso)] text-white'
                   : 'bg-[var(--graphite-800)] border-white/10 text-[var(--graphite-300)] hover:text-white'
-              }`}
+                }`}
             >
               VERSTAPPEN (#1) VS HAMILTON (#44)
             </button>
@@ -182,11 +181,10 @@ export const TelemetryCompareView: React.FC = () => {
                 setDriverAId('charles-leclerc')
                 setDriverBId('lewis-hamilton')
               }}
-              className={`px-3 py-1.5 border text-xs font-bold font-mono transition-colors ${
-                driverAId === 'charles-leclerc' && driverBId === 'lewis-hamilton'
+              className={`px-3 py-1.5 border text-xs font-bold font-mono transition-colors ${driverAId === 'charles-leclerc' && driverBId === 'lewis-hamilton'
                   ? 'bg-[var(--rosso)]/15 border-[var(--rosso)] text-white'
                   : 'bg-[var(--graphite-800)] border-white/10 text-[var(--graphite-300)] hover:text-white'
-              }`}
+                }`}
             >
               LECLERC (#16) VS HAMILTON (#44)
             </button>
@@ -195,11 +193,10 @@ export const TelemetryCompareView: React.FC = () => {
                 setDriverAId('max-verstappen')
                 setDriverBId('lando-norris')
               }}
-              className={`px-3 py-1.5 border text-xs font-bold font-mono transition-colors ${
-                driverAId === 'max-verstappen' && driverBId === 'lando-norris'
+              className={`px-3 py-1.5 border text-xs font-bold font-mono transition-colors ${driverAId === 'max-verstappen' && driverBId === 'lando-norris'
                   ? 'bg-[var(--rosso)]/15 border-[var(--rosso)] text-white'
                   : 'bg-[var(--graphite-800)] border-white/10 text-[var(--graphite-300)] hover:text-white'
-              }`}
+                }`}
             >
               VERSTAPPEN (#1) VS NORRIS (#4)
             </button>
@@ -307,9 +304,8 @@ export const TelemetryCompareView: React.FC = () => {
                   <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider">SPEED</span>
                   {speedDelta !== null && (
                     <span
-                      className={`text-[10px] font-mono font-bold tabular-nums ${
-                        speedDelta > 0 ? 'text-[var(--rosso)]' : speedDelta < 0 ? 'text-[var(--blue)]' : 'text-[var(--graphite-400)]'
-                      }`}
+                      className={`text-[10px] font-mono font-bold tabular-nums ${speedDelta > 0 ? 'text-[var(--rosso)]' : speedDelta < 0 ? 'text-[var(--blue)]' : 'text-[var(--graphite-400)]'
+                        }`}
                     >
                       {speedDelta > 0 ? `+${speedDelta} (A)` : `${speedDelta} (B)`}
                     </span>
@@ -329,9 +325,8 @@ export const TelemetryCompareView: React.FC = () => {
                   <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider">THROTTLE</span>
                   {throttleDelta !== null && (
                     <span
-                      className={`text-[10px] font-mono font-bold tabular-nums ${
-                        throttleDelta > 0 ? 'text-[var(--rosso)]' : throttleDelta < 0 ? 'text-[var(--blue)]' : 'text-[var(--graphite-400)]'
-                      }`}
+                      className={`text-[10px] font-mono font-bold tabular-nums ${throttleDelta > 0 ? 'text-[var(--rosso)]' : throttleDelta < 0 ? 'text-[var(--blue)]' : 'text-[var(--graphite-400)]'
+                        }`}
                     >
                       {throttleDelta > 0 ? `+${throttleDelta}%` : `${throttleDelta}%`}
                     </span>
@@ -373,9 +368,8 @@ export const TelemetryCompareView: React.FC = () => {
                   <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider">RPM</span>
                   {rpmDelta !== null && (
                     <span
-                      className={`text-[10px] font-mono font-bold tabular-nums ${
-                        rpmDelta > 0 ? 'text-[var(--rosso)]' : rpmDelta < 0 ? 'text-[var(--blue)]' : 'text-[var(--graphite-400)]'
-                      }`}
+                      className={`text-[10px] font-mono font-bold tabular-nums ${rpmDelta > 0 ? 'text-[var(--rosso)]' : rpmDelta < 0 ? 'text-[var(--blue)]' : 'text-[var(--graphite-400)]'
+                        }`}
                     >
                       {rpmDelta > 0 ? `+${rpmDelta}` : `${rpmDelta}`}
                     </span>
@@ -389,17 +383,15 @@ export const TelemetryCompareView: React.FC = () => {
               {/* DRS */}
               <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
                 <span
-                  className={`font-mono font-bold text-xs text-left ${
-                    drsA !== null && drsA > 0 ? 'text-emerald-400' : 'text-[var(--graphite-400)]'
-                  }`}
+                  className={`font-mono font-bold text-xs text-left ${drsA !== null && drsA > 0 ? 'text-emerald-400' : 'text-[var(--graphite-400)]'
+                    }`}
                 >
                   {drsA !== null ? (drsA > 0 ? 'ACTIVE' : 'OFF') : '—'}
                 </span>
                 <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider text-center">DRS STATUS</span>
                 <span
-                  className={`font-mono font-bold text-xs text-right ${
-                    drsB !== null && drsB > 0 ? 'text-emerald-400' : 'text-[var(--graphite-400)]'
-                  }`}
+                  className={`font-mono font-bold text-xs text-right ${drsB !== null && drsB > 0 ? 'text-emerald-400' : 'text-[var(--graphite-400)]'
+                    }`}
                 >
                   {drsB !== null ? (drsB > 0 ? 'ACTIVE' : 'OFF') : '—'}
                 </span>

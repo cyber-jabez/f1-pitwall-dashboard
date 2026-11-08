@@ -42,7 +42,8 @@
   }
 
   /* Precision tabular numerical alignment */
-  table, .tabular-nums {
+  table,
+  .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
 
@@ -58,13 +59,16 @@
   width: 5px;
   height: 5px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--ink);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--graphite-700);
   border-radius: 0px !important;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--graphite-600);
 }
@@ -73,15 +77,19 @@
 .border-subtle {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 .border-b-subtle {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 .border-t-subtle {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 .border-l-subtle {
   border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 .border-r-subtle {
   border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -98,7 +106,10 @@
 
 /* Reduced Motion Override */
 @media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
+
+  *,
+  ::before,
+  ::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

@@ -185,15 +185,13 @@ export const AdminDashboardView: React.FC = () => {
             className={`px-4 py-1.5 font-bold uppercase transition-all border ${
               activeTab === 'articles' ? 'bg-[var(--rosso)] text-white border-[var(--rosso)]' : 'border-transparent text-[var(--graphite-400)] hover:text-white'
             }`}
-              activeTab === 'articles' ? 'bg-[#E10600] text-white' : 'text-[#858585] hover:text-white'
-            }`}
           >
             ARTICLES CRUD
           </button>
           <button
             onClick={() => setActiveTab('telemetry')}
-            className={`px-4 py-1.5 rounded-none font-bold uppercase transition-all ${
-              activeTab === 'telemetry' ? 'bg-[#E10600] text-white' : 'text-[#858585] hover:text-white'
+            className={`px-4 py-1.5 font-bold uppercase transition-all border ${
+              activeTab === 'telemetry' ? 'bg-[var(--rosso)] text-white border-[var(--rosso)]' : 'border-transparent text-[var(--graphite-400)] hover:text-white'
             }`}
           >
             OPENF1 STATUS

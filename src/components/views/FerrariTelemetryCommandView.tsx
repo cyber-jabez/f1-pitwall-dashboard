@@ -6,7 +6,7 @@ import {
 import { DataProvenanceBadge } from '../ui/DataProvenanceBadge'
 import type { ProvenanceMetadata } from '../../services/dataProvenance'
 import { PageHeader } from '../shell/PageHeader'
-import { StatBlock, StatGrid, Button, Select } from '../common'
+import { StatBlock, StatGrid, Button, Select, Badge } from '../common'
 import {
   Play,
   Pause,

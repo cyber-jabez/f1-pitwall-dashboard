@@ -19,7 +19,7 @@ export const TelemetryReplayView: React.FC = () => {
     let mounted = true
     const loadTelemetry = async () => {
       try {
-        const res = await openf1LiveClient.fetchDriverTelemetry(sessionKey, driverNumber)
+        const res = await openf1LiveClient.fetchCarTelemetrySlice(sessionKey, driverNumber)
         if (!mounted) return
         setTelemetry(res.data)
         setProvenance(res.provenance)
@@ -131,9 +131,8 @@ export const TelemetryReplayView: React.FC = () => {
                         <button
                           key={spd}
                           onClick={() => setPlaybackSpeed(spd)}
-                          className={`px-2.5 py-1 text-xs font-mono font-bold transition-colors ${
-                            playbackSpeed === spd ? 'bg-[var(--rosso)] text-white' : 'text-[var(--graphite-400)] hover:text-white'
-                          }`}
+                          className={`px-2.5 py-1 text-xs font-mono font-bold transition-colors ${playbackSpeed === spd ? 'bg-[var(--rosso)] text-white' : 'text-[var(--graphite-400)] hover:text-white'
+                            }`}
                         >
                           {spd}X
                         </button>

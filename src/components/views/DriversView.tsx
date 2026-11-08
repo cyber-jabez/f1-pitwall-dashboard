@@ -53,8 +53,8 @@ export const DriversView: React.FC = () => {
                 <span className="font-bold text-white text-sm">[{selectedDriver.code}]</span>
               </div>
               <div className="p-2 border border-white/[0.08] bg-graphite-800">
-                <span className="block text-[10px] text-graphite-400 uppercase">AGE</span>
-                <span className="font-bold text-white text-sm">{selectedDriver.age} YRS</span>
+                <span className="block text-[10px] text-graphite-400 uppercase">DOB</span>
+                <span className="font-bold text-white text-sm">{selectedDriver.dob}</span>
               </div>
             </div>
           </div>

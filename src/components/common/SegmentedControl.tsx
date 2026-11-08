@@ -115,3 +115,4 @@ export const Input: React.FC<InputProps> = ({
 }
 
 export default SegmentedControl
+
