@@ -40,6 +40,7 @@ import { TyreEngineTelemetryCard } from '../telemetry/TyreEngineTelemetryCard'
 import { TelemetryDelayController } from '../telemetry/TelemetryDelayController'
 import { telemetryDelayService } from '../../services/telemetryDelayService'
 import { DataProvenanceBadge } from '../ui/DataProvenanceBadge'
+import ShinyText from '../reactbits/ShinyText'
 import {
   Flag,
   RefreshCw,
@@ -445,56 +446,56 @@ export const LiveRaceView: React.FC = () => {
   const isSessionLive = liveStatus?.isLive ?? false
 
   return (
-    <div className="min-h-screen bg-[var(--ink)] text-white pt-20 pb-16 px-4 sm:px-6 lg:px-8 select-none">
+    <div className="min-h-screen bg-[#080808] text-[#F5F5F5] pt-20 pb-16 px-4 sm:px-6 lg:px-8 select-none">
       {/* Session Header */}
-      <div className="max-w-7xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <div className="max-w-7xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#292929] pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1.5 font-mono">
             {isSessionLive || f1LiveActive ? (
-              <span className="px-2.5 py-0.5 bg-[var(--rosso)]/15 text-white border border-[var(--rosso)]/60 font-bold text-[10px] tracking-wider flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 bg-[var(--rosso)]" />
+              <span className="px-2.5 py-0.5 bg-[#E10600]/15 text-[#E10600] border border-[#E10600]/60 font-black text-[10px] tracking-wider animate-pulse flex items-center gap-1.5 rounded-none">
+                <span className="w-1.5 h-1.5 bg-[#E10600] rounded-none animate-pulse" />
                 LIVE TRACK SESSION ACTIVE
               </span>
             ) : (
-              <span className="px-2.5 py-0.5 bg-[var(--graphite-800)] text-[var(--graphite-400)] border border-white/10 font-bold text-[10px] tracking-wider">
+              <span className="px-2.5 py-0.5 bg-[#1B1B1B] text-[#858585] border border-[#292929] font-black text-[10px] tracking-wider rounded-none">
                 NO LIVE SESSION // TRACK CLEAR
               </span>
             )}
             {liveTimeRemainingDisplay !== '--:--:--' && (
-              <span className="px-2.5 py-0.5 bg-[var(--graphite-800)] border border-white/10 text-white font-bold text-[10px] tracking-wider flex items-center gap-1.5 tabular-nums">
-                <Clock className="w-3 h-3 text-[var(--yellow)]" />
+              <span className="px-2.5 py-0.5 bg-[#FED500]/15 border border-[#FED500]/60 text-[#FED500] font-bold text-[10px] tracking-wider flex items-center gap-1.5 rounded-none tabular-nums">
+                <Clock className="w-3 h-3 text-[#FED500]" />
                 <span>TIME REMAINING: {sessionEnded ? '00:00:00 (SESSION ENDED)' : liveTimeRemainingDisplay}</span>
               </span>
             )}
-            <span className="text-xs text-[var(--graphite-400)]">
+            <span className="text-xs text-[#858585]">
               FORMULA 1 & SCUDERIA FERRARI LIVE COMMAND
             </span>
           </div>
 
-          <h1 className="font-display font-extrabold text-2xl sm:text-3xl uppercase tracking-tight text-white">
-            LIVE BROADCAST & <span className="text-[var(--rosso)]">RACE TIMING</span>
+          <h1 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-[#F5F5F5]">
+            LIVE RACE WATCHING & <ShinyText text="PIT WALL COMMAND" speed={2.5} className="text-[#E10600]" />
           </h1>
         </div>
 
         {/* Action Controls: Mode Switcher & Admin Shortcut */}
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex bg-[var(--graphite-800)] p-0.5 border border-white/10 font-mono text-xs">
+          <div className="flex bg-[#111111] p-0.5 border border-[#292929] font-mono text-xs rounded-none">
             <button
               onClick={() => setMode('live_check')}
-              className={`px-3 py-1 font-bold transition-colors border ${
+              className={`px-3 py-1 font-bold transition-colors rounded-none border ${
                 mode === 'live_check'
-                  ? 'bg-[var(--rosso)] text-white border-[var(--rosso)]'
-                  : 'border-transparent text-[var(--graphite-400)] hover:text-white'
+                  ? 'bg-[#E10600] text-white border-[#E10600]'
+                  : 'border-transparent text-[#858585] hover:text-[#F5F5F5]'
               }`}
             >
               LIVE TRACK STATUS
             </button>
             <button
               onClick={() => setMode('historical_archive')}
-              className={`px-3 py-1 font-bold transition-colors border ${
+              className={`px-3 py-1 font-bold transition-colors rounded-none border ${
                 mode === 'historical_archive'
-                  ? 'bg-[var(--rosso)] text-white border-[var(--rosso)]'
-                  : 'border-transparent text-[var(--graphite-400)] hover:text-white'
+                  ? 'bg-[#E10600] text-white border-[#E10600]'
+                  : 'border-transparent text-[#858585] hover:text-[#F5F5F5]'
               }`}
             >
               AUTHENTIC ARCHIVE
@@ -503,15 +504,15 @@ export const LiveRaceView: React.FC = () => {
 
           <a
             href="#admin"
-            className="p-1.5 bg-[var(--graphite-800)] border border-white/10 text-[var(--graphite-400)] hover:text-white transition"
+            className="p-1.5 bg-[#111111] border border-[#292929] text-[#858585] hover:text-white transition rounded-none"
             title="Configure Video Stream in Admin Dashboard"
           >
-            <Settings className="w-4 h-4 text-[var(--yellow)]" />
+            <Settings className="w-4 h-4 text-[#FED500]" />
           </a>
 
           <button
             onClick={checkLiveStatus}
-            className="p-1.5 bg-[var(--graphite-800)] border border-white/10 text-[var(--graphite-400)] hover:text-white transition"
+            className="p-1.5 bg-[#111111] border border-[#292929] text-[#858585] hover:text-white transition rounded-none"
             title="Refresh Live Track Status"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -1213,12 +1214,41 @@ export const LiveRaceView: React.FC = () => {
                           </div>
                         </div>
 
-                        <div className="text-right flex flex-col items-end">
-                          <span className="font-bold text-white text-xs tabular-nums">
-                            {row.gap_to_leader || row.interval ? `+${row.interval || row.gap_to_leader}` : 'LEADER'}
-                          </span>
-                          <div className="flex items-center gap-2 text-[10px]">
-                            <span className="text-[#FED500] font-mono tabular-nums">{row.best_lap_time || '--'}</span>
+                        <div className="text-right flex flex-col items-end gap-0.5">
+                          <div className="flex items-center gap-2 text-xs tabular-nums">
+                            {row.position === '1' || (!row.interval && !row.gap_to_leader) ? (
+                              <span className="font-bold text-[#FED500]">LEADER</span>
+                            ) : (
+                              <>
+                                {row.interval && (
+                                  <span className="font-bold text-white" title="Interval to car ahead">
+                                    INT {row.interval.startsWith('+') ? row.interval : `+${row.interval}`}
+                                  </span>
+                                )}
+                                {row.gap_to_leader && (
+                                  <span className="text-[10px] text-[#858585]" title="Gap to leader">
+                                    GAP {row.gap_to_leader.startsWith('+') ? row.gap_to_leader : `+${row.gap_to_leader}`}
+                                  </span>
+                                )}
+                              </>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-2 text-[10px] tabular-nums">
+                            <span
+                              className={`font-mono ${
+                                row.last_lap_overall_best
+                                  ? 'text-purple-400 font-bold'
+                                  : row.last_lap_personal_best
+                                  ? 'text-emerald-400 font-bold'
+                                  : 'text-[#D4D4D4]'
+                              }`}
+                              title="Last Lap Time"
+                            >
+                              LAST {row.last_lap_time || '--'}
+                            </span>
+                            <span className="text-[#FED500] font-mono" title="Best Lap Time">
+                              BEST {row.best_lap_time || '--'}
+                            </span>
                             {row.in_pit ? (
                               <span className="px-1.5 py-0.2 bg-amber-950/80 text-amber-300 border border-amber-800 text-[8px] font-bold rounded-none">
                                 IN PIT

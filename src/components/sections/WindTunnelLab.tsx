@@ -1,4 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react'
+import ShinyText from '../reactbits/ShinyText'
 import StarBorder from '../reactbits/StarBorder'
 import Magnet from '../reactbits/Magnet'
 import { Wind, Gauge, Activity, Zap, RotateCcw } from 'lucide-react'
@@ -252,8 +253,8 @@ export const WindTunnelLab: React.FC = () => {
               MARANELLO WIND TUNNEL FACILITY // CFD LAB
             </span>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-display font-extrabold uppercase tracking-tight text-white mb-3">
-            AERODYNAMICS <span className="text-[var(--rosso)]">PARTICLE LAB</span>
+          <h2 className="text-3xl sm:text-5xl font-display font-black uppercase tracking-tight text-white mb-3">
+            AERODYNAMICS <ShinyText text="PARTICLE LAB" speed={2.2} className="text-ferrari-red" />
           </h2>
           <p className="text-white/60 max-w-2xl mx-auto text-sm sm:text-base font-sans">
             Simulate real-time fluid dynamics inside Ferrari's Maranello wind tunnel. Adjust tunnel airspeed, open the DRS flap to reduce drag, test ground-effect Venturi tunnels, and interact with the airflow using your cursor.

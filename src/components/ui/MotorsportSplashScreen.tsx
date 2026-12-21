@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Activity, CheckCircle2, ChevronRight } from 'lucide-react'
+import { Activity, Shield, Zap, Flame, CheckCircle2, ChevronRight } from 'lucide-react'
 
 interface MotorsportSplashScreenProps {
   onComplete: () => void
@@ -46,7 +46,7 @@ export const MotorsportSplashScreen: React.FC<MotorsportSplashScreenProps> = ({ 
 
   // Step-by-step diagnostic sequence
   useEffect(() => {
-    const stepDuration = 450
+    const stepDuration = 450 // ms per diagnostic check
     const interval = setInterval(() => {
       setCurrentStepIndex((prev) => {
         const next = prev + 1
@@ -62,7 +62,7 @@ export const MotorsportSplashScreen: React.FC<MotorsportSplashScreenProps> = ({ 
           }, 350)
           return prev
         }
-      })
+      });
     }, stepDuration)
 
     return () => clearInterval(interval)
@@ -81,38 +81,41 @@ export const MotorsportSplashScreen: React.FC<MotorsportSplashScreenProps> = ({ 
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] bg-[var(--black)] text-white flex flex-col justify-between p-6 sm:p-12 font-mono select-none transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[9999] bg-[#07080C] text-white flex flex-col justify-between p-6 sm:p-12 font-mono select-none transition-opacity duration-500 ${
         isFinishing ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
+      {/* Background Subtle Technical Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#111111_1px,transparent_1px),linear-gradient(to_bottom,#111111_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-30 pointer-events-none" />
+
       {/* Top Header Bar */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#292929] pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-[var(--rosso)] flex items-center justify-center font-display font-extrabold text-white text-sm">
+          <div className="w-9 h-9 bg-[#E10600] flex items-center justify-center font-display font-black text-white text-base shadow-[0_0_12px_rgba(225,6,0,0.6)] rounded-none">
             SF
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-[var(--rosso)]" />
-              <span className="text-[10px] text-[var(--rosso)] font-bold uppercase tracking-widest">
+              <span className="w-2 h-2 bg-[#E10600] animate-pulse rounded-none" />
+              <span className="text-[10px] text-[#E10600] font-black uppercase tracking-widest">
                 SCUDERIA FERRARI // CORSE CLIENTI
               </span>
             </div>
-            <h1 className="text-sm sm:text-base font-display font-extrabold text-white tracking-wider uppercase">
+            <h1 className="text-sm sm:text-base font-display font-black text-white tracking-wider uppercase">
               F1 PIT WALL TELEMETRY COCKPIT
             </h1>
           </div>
         </div>
 
         <div className="flex items-center gap-4 text-xs">
-          <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-[var(--graphite-900)] border border-white/10">
-            <span className="text-[var(--graphite-400)] text-[10px] uppercase">BUILD:</span>
-            <span className="text-white font-mono text-[10px] tabular-nums">2026.11.ENGINEERING</span>
+          <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-[#111111] border border-[#292929] rounded-none">
+            <span className="text-[#858585] text-[10px] uppercase">BUILD:</span>
+            <span className="text-[#FED500] font-bold text-[10px] tabular-nums">2026.11.ENGINEERING</span>
           </div>
 
           <button
             onClick={onComplete}
-            className="px-3 py-1 bg-[var(--graphite-800)] hover:bg-[var(--rosso)] border border-white/10 text-[var(--graphite-300)] hover:text-white transition-colors text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-pointer"
+            className="px-3 py-1 bg-[#1B1B1B] hover:bg-[#E10600] border border-[#292929] text-[#D8D8D8] hover:text-white transition-colors text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 rounded-none cursor-pointer"
           >
             <span>SKIP BOOT</span>
             <ChevronRight className="w-3 h-3" />
@@ -122,35 +125,35 @@ export const MotorsportSplashScreen: React.FC<MotorsportSplashScreenProps> = ({ 
 
       {/* Center Console / Diagnostic Boot Readout */}
       <div className="relative z-10 max-w-3xl mx-auto w-full my-auto py-8">
-        <div className="flex items-center gap-2 mb-2 font-mono text-xs text-[var(--graphite-300)] font-bold tracking-widest uppercase">
-          <Activity className="w-4 h-4 text-[var(--rosso)]" />
+        <div className="flex items-center gap-2 mb-2 font-display text-xs text-[#FED500] font-bold tracking-widest uppercase">
+          <Activity className="w-4 h-4 text-[#FED500] animate-pulse" />
           <span>DIAGNOSTIC BOOT SEQUENCE // STEP {currentStepIndex + 1} OF {BOOT_STEPS.length}</span>
         </div>
 
-        <div className="text-2xl sm:text-3xl font-display font-extrabold text-white uppercase tracking-tight mb-6">
+        <div className="text-2xl sm:text-4xl font-display font-black text-white uppercase tracking-tight mb-6">
           {BOOT_STEPS[currentStepIndex]?.label || 'RACE TELEMETRY READY'}
         </div>
 
-        {/* Progress Bar */}
-        <div className="w-full bg-[var(--graphite-900)] border border-white/10 p-0.5 mb-3">
+        {/* Progress Bar with Racing Red & Yellow Accent */}
+        <div className="w-full bg-[#111111] border border-[#292929] p-1 mb-3 rounded-none">
           <div
-            className="h-2 bg-[var(--rosso)] transition-all duration-300"
+            className="h-3 bg-gradient-to-r from-[#E10600] via-[#CD212A] to-[#FED500] transition-all duration-300 shadow-[0_0_10px_rgba(225,6,0,0.5)] rounded-none"
             style={{ width: `${progress}%` }}
           />
         </div>
 
-        <div className="flex items-center justify-between text-xs text-[var(--graphite-400)] mb-8">
+        <div className="flex items-center justify-between text-xs text-[#858585] mb-8">
           <span className="uppercase tracking-widest text-[10px]">
             {BOOT_STEPS[currentStepIndex]?.detail || 'All systems verified.'}
           </span>
-          <span className="font-display font-bold text-white text-base tabular-nums">
+          <span className="font-display font-black text-white text-base tabular-nums">
             {progress}%
           </span>
         </div>
 
         {/* Diagnostic Check Item List */}
-        <div className="bg-[var(--graphite-900)] border border-white/10 p-4 flex flex-col gap-2">
-          <div className="text-[10px] text-[var(--graphite-400)] uppercase tracking-wider pb-2 border-b border-white/10 flex justify-between">
+        <div className="bg-[#0B0D13] border border-[#232736] p-4 flex flex-col gap-2 rounded-none">
+          <div className="text-[10px] text-[#858585] uppercase tracking-wider pb-2 border-b border-[#1E2230] flex justify-between">
             <span>SUBSYSTEM DIAGNOSTICS LOG</span>
             <span className="text-emerald-400 font-bold">STATUS: OK</span>
           </div>
@@ -158,24 +161,25 @@ export const MotorsportSplashScreen: React.FC<MotorsportSplashScreenProps> = ({ 
           {BOOT_STEPS.map((step, idx) => {
             const isDone = idx < currentStepIndex
             const isCurrent = idx === currentStepIndex
+            const isPending = idx > currentStepIndex
 
             return (
               <div
                 key={step.code}
-                className={`flex items-center justify-between text-xs py-1 px-2 border transition-colors ${
+                className={`flex items-center justify-between text-xs py-1 px-2 border transition-colors rounded-none ${
                   isDone
-                    ? 'border-white/10 bg-[var(--graphite-800)] text-[var(--graphite-200)]'
+                    ? 'border-[#1E2230] bg-[#111319]/80 text-[#D8D8D8]'
                     : isCurrent
-                    ? 'border-[var(--rosso)] bg-[var(--rosso)]/10 text-white font-bold'
-                    : 'border-transparent text-[var(--graphite-400)]'
+                    ? 'border-[#E10600] bg-[#E10600]/10 text-white font-bold'
+                    : 'border-transparent text-[#555555]'
                 }`}
               >
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold text-[var(--graphite-400)] tabular-nums">
+                  <span className="text-[10px] font-bold text-[#858585] tabular-nums">
                     [{String(idx + 1).padStart(2, '0')}]
                   </span>
                   <span className="text-[11px] uppercase tracking-wider">{step.code}</span>
-                  <span className="text-[11px] text-[var(--graphite-400)] hidden sm:inline">// {step.label}</span>
+                  <span className="text-[11px] text-[#858585] hidden sm:inline">// {step.label}</span>
                 </div>
 
                 <div className="flex items-center gap-1.5">
@@ -185,12 +189,12 @@ export const MotorsportSplashScreen: React.FC<MotorsportSplashScreenProps> = ({ 
                       <span>INITIALIZED</span>
                     </span>
                   ) : isCurrent ? (
-                    <span className="text-[10px] font-bold text-[var(--yellow)] flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 bg-[var(--yellow)] animate-ping" />
+                    <span className="text-[10px] font-bold text-[#FED500] animate-pulse flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 bg-[#FED500] rounded-none animate-ping" />
                       <span>CHECKING...</span>
                     </span>
                   ) : (
-                    <span className="text-[10px] text-[var(--graphite-400)]">STANDBY</span>
+                    <span className="text-[10px] text-[#444444]">STANDBY</span>
                   )}
                 </div>
               </div>
@@ -200,7 +204,7 @@ export const MotorsportSplashScreen: React.FC<MotorsportSplashScreenProps> = ({ 
       </div>
 
       {/* Bottom Footer Bar */}
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 text-[10px] text-[var(--graphite-400)]">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#292929] pt-4 text-[10px] text-[#858585]">
         <div className="flex items-center gap-3">
           <span className="text-white font-bold uppercase">CORSE CLIENTI PROTOCOL</span>
           <span>//</span>
@@ -209,16 +213,17 @@ export const MotorsportSplashScreen: React.FC<MotorsportSplashScreenProps> = ({ 
 
         <div className="flex items-center gap-2">
           <span>PRESS</span>
-          <kbd className="px-1.5 py-0.5 bg-[var(--graphite-800)] text-white border border-white/10 font-mono">
+          <kbd className="px-1.5 py-0.5 bg-[#1B1B1B] text-white border border-[#292929] font-bold rounded-none">
             SPACE
           </kbd>
           <span>OR</span>
-          <kbd className="px-1.5 py-0.5 bg-[var(--graphite-800)] text-white border border-white/10 font-mono">
+          <kbd className="px-1.5 py-0.5 bg-[#1B1B1B] text-white border border-[#292929] font-bold rounded-none">
             ENTER
           </kbd>
-          <span>TO SKIP</span>
+          <span>TO LAUNCH IMMEDIATELY</span>
         </div>
       </div>
     </div>
   )
 }
+

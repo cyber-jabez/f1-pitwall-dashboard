@@ -44,30 +44,22 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4 bg-black/85 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div
-        className="relative w-full max-w-2xl bg-[var(--graphite-900)] border border-white/15 p-5 overflow-hidden flex flex-col gap-3 font-mono"
-        style={{ boxShadow: '0 24px 48px rgba(0,0,0,0.85)' }}
-        onClick={(e) => e.stopPropagation()}
-      >
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-24 px-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-150">
+      <div className="relative w-full max-w-2xl bg-[#0B0D14] border border-[#292929] rounded-none p-5 shadow-2xl overflow-hidden flex flex-col gap-3 font-mono">
         {/* Search Input Bar */}
         <div className="relative flex items-center">
-          <Search className="w-4 h-4 text-[var(--rosso)] absolute left-3.5" />
+          <Search className="w-4 h-4 text-[#E10600] absolute left-3.5" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search drivers, teams, circuits, news, telemetry..."
-            className="w-full bg-[var(--graphite-800)] border border-white/15 py-2.5 pl-10 pr-9 text-white font-mono text-xs focus:outline-none focus:border-[var(--rosso)]"
+            className="w-full bg-[#111111] border border-[#292929] rounded-none py-2.5 pl-10 pr-9 text-white font-mono text-xs focus:outline-none focus:border-[#E10600]"
           />
           <button
             onClick={onClose}
-            aria-label="Close search"
-            className="absolute right-2.5 w-6 h-6 bg-[var(--graphite-700)] hover:bg-[var(--rosso)] border border-white/10 text-white flex items-center justify-center transition-colors"
+            className="absolute right-2.5 w-6 h-6 rounded-none bg-[#1A1A1A] hover:bg-[#E10600] border border-[#333333] text-white flex items-center justify-center transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -76,7 +68,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
         {/* Results Container */}
         <div className="max-h-[60vh] overflow-y-auto flex flex-col gap-1.5 font-mono text-xs pr-1">
           {q && totalResults === 0 && (
-            <div className="py-8 text-center text-[var(--graphite-400)] text-xs uppercase">
+            <div className="py-8 text-center text-[#858585] text-xs uppercase">
               No matching Formula 1 results found for "{query}".
             </div>
           )}
@@ -86,14 +78,14 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
             <div
               key={d.id}
               onClick={() => handleSelect('drivers')}
-              className="p-2.5 bg-[var(--graphite-800)] hover:bg-[var(--graphite-700)] border border-white/10 hover:border-white/20 cursor-pointer flex items-center justify-between transition-colors"
+              className="p-2.5 rounded-none bg-[#111111] hover:bg-[#150D10] border border-[#222222] hover:border-[#E10600] cursor-pointer flex items-center justify-between transition-colors"
             >
               <div className="flex items-center gap-2.5">
-                <User className="w-3.5 h-3.5 text-[var(--rosso)]" />
+                <User className="w-3.5 h-3.5 text-[#E10600]" />
                 <span className="text-white font-bold uppercase">{d.name} (#{d.number})</span>
-                <span className="text-[var(--graphite-400)] text-[10px] uppercase">// {d.team}</span>
+                <span className="text-[#858585] text-[10px] uppercase">// {d.team}</span>
               </div>
-              <span className="text-[9px] text-[var(--yellow)] font-bold uppercase">DRIVER</span>
+              <span className="text-[9px] text-[#FED500] font-bold uppercase">DRIVER</span>
             </div>
           ))}
 
@@ -102,14 +94,14 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
             <div
               key={t.id}
               onClick={() => handleSelect('teams')}
-              className="p-2.5 bg-[var(--graphite-800)] hover:bg-[var(--graphite-700)] border border-white/10 hover:border-white/20 cursor-pointer flex items-center justify-between transition-colors"
+              className="p-2.5 rounded-none bg-[#111111] hover:bg-[#150D10] border border-[#222222] hover:border-[#E10600] cursor-pointer flex items-center justify-between transition-colors"
             >
               <div className="flex items-center gap-2.5">
-                <Shield className="w-3.5 h-3.5 text-[var(--yellow)]" />
+                <Shield className="w-3.5 h-3.5 text-[#FED500]" />
                 <span className="text-white font-bold uppercase">{t.name}</span>
-                <span className="text-[var(--graphite-400)] text-[10px] uppercase">// {t.chassis}</span>
+                <span className="text-[#858585] text-[10px] uppercase">// {t.chassis}</span>
               </div>
-              <span className="text-[9px] text-[var(--yellow)] font-bold uppercase">CONSTRUCTOR</span>
+              <span className="text-[9px] text-[#FED500] font-bold uppercase">CONSTRUCTOR</span>
             </div>
           ))}
 
@@ -118,12 +110,12 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
             <div
               key={c.id}
               onClick={() => handleSelect('circuits')}
-              className="p-2.5 bg-[var(--graphite-800)] hover:bg-[var(--graphite-700)] border border-white/10 hover:border-white/20 cursor-pointer flex items-center justify-between transition-colors"
+              className="p-2.5 rounded-none bg-[#111111] hover:bg-[#150D10] border border-[#222222] hover:border-[#E10600] cursor-pointer flex items-center justify-between transition-colors"
             >
               <div className="flex items-center gap-2.5">
                 <MapPin className="w-3.5 h-3.5 text-emerald-400" />
                 <span className="text-white font-bold uppercase">{c.circuitName}</span>
-                <span className="text-[var(--graphite-400)] text-[10px] uppercase">// {c.country}</span>
+                <span className="text-[#858585] text-[10px] uppercase">// {c.country}</span>
               </div>
               <span className="text-[9px] text-emerald-400 font-bold uppercase">CIRCUIT</span>
             </div>
@@ -134,13 +126,13 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
             <div
               key={n.id}
               onClick={() => handleSelect('news')}
-              className="p-2.5 bg-[var(--graphite-800)] hover:bg-[var(--graphite-700)] border border-white/10 hover:border-white/20 cursor-pointer flex items-center justify-between transition-colors"
+              className="p-2.5 rounded-none bg-[#111111] hover:bg-[#150D10] border border-[#222222] hover:border-[#E10600] cursor-pointer flex items-center justify-between transition-colors"
             >
               <div className="flex items-center gap-2.5 truncate max-w-[450px]">
-                <FileText className="w-3.5 h-3.5 text-[var(--blue)] shrink-0" />
+                <FileText className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                 <span className="text-white font-bold truncate uppercase">{n.title}</span>
               </div>
-              <span className="text-[9px] text-[var(--blue)] font-bold shrink-0 uppercase">{n.category}</span>
+              <span className="text-[9px] text-cyan-400 font-bold shrink-0 uppercase">{n.category}</span>
             </div>
           ))}
 
@@ -149,22 +141,22 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ isOpen, on
             <div
               key={g.term}
               onClick={() => handleSelect('f1-explained')}
-              className="p-2.5 bg-[var(--graphite-800)] hover:bg-[var(--graphite-700)] border border-white/10 hover:border-white/20 cursor-pointer flex items-center justify-between transition-colors"
+              className="p-2.5 rounded-none bg-[#111111] hover:bg-[#150D10] border border-[#222222] hover:border-[#E10600] cursor-pointer flex items-center justify-between transition-colors"
             >
               <div className="flex items-center gap-2.5 truncate max-w-[450px]">
-                <BookOpen className="w-3.5 h-3.5 text-[var(--yellow)] shrink-0" />
+                <BookOpen className="w-3.5 h-3.5 text-[#FED500] shrink-0" />
                 <span className="text-white font-bold uppercase">{g.term}:</span>
-                <span className="text-[var(--graphite-400)] text-[10px] truncate">{g.definition}</span>
+                <span className="text-[#858585] text-[10px] truncate">{g.definition}</span>
               </div>
-              <span className="text-[9px] text-[var(--yellow)] font-bold shrink-0 uppercase">GLOSSARY</span>
+              <span className="text-[9px] text-[#FED500] font-bold shrink-0 uppercase">GLOSSARY</span>
             </div>
           ))}
         </div>
 
         {/* Footer shortcuts info */}
-        <div className="flex justify-between items-center pt-2.5 border-t border-white/10 text-[10px] font-mono text-[var(--graphite-400)]">
-          <span>NAVIGATION: PRESS <kbd className="px-1.5 py-0.5 bg-[var(--graphite-800)] border border-white/10 text-white font-mono">ESC</kbd> TO CLOSE</span>
-          <span><kbd className="px-1.5 py-0.5 bg-[var(--graphite-800)] border border-white/10 text-white font-mono">CTRL + K</kbd> COMMAND PALETTE</span>
+        <div className="flex justify-between items-center pt-2.5 border-t border-[#222222] text-[10px] font-mono text-[#858585]">
+          <span>NAVIGATION: PRESS <kbd className="px-1 py-0.2 rounded-none bg-[#1A1A1A] border border-[#333333] text-white">ESC</kbd> TO CLOSE</span>
+          <span><kbd className="px-1 py-0.2 rounded-none bg-[#1A1A1A] border border-[#333333] text-white">CTRL + K</kbd> COMMAND PALETTE</span>
         </div>
       </div>
     </div>

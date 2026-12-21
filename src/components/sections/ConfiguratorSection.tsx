@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Palette, Shield, Sparkles, Disc, Wrench, Play, CheckCircle2 } from 'lucide-react'
 import Ferrari3DViewer, { CarConfig } from '../3d/Ferrari3DViewer'
+import ShinyText from '../reactbits/ShinyText'
 import DecryptedText from '../reactbits/DecryptedText'
 
 const PAINTS = [
@@ -59,8 +60,8 @@ export const ConfiguratorSection: React.FC<ConfiguratorSectionProps> = ({ onStar
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-white uppercase mb-3">
-            TAILOR MADE <span className="text-[var(--rosso)]">ATELIER 3D</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-wider text-white uppercase mb-3">
+            TAILOR MADE <ShinyText text="ATELIER 3D" color="#FED500" shineColor="#FFFFFF" />
           </h2>
 
           <p className="max-w-2xl text-white/60 font-sans text-sm sm:text-base">

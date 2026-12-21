@@ -25,9 +25,7 @@ import { MotorsportSplashScreen } from './components/ui/MotorsportSplashScreen'
 import { FerrariAudioEngine } from './components/audio/WebAudioEngine'
 
 export function App() {
-  const [showSplash, setShowSplash] = useState<boolean>(
-    () => !window.location.search.includes('nosplash')
-  )
+  const [showSplash, setShowSplash] = useState<boolean>(true)
   const [currentRoute, setCurrentRoute] = useState<string>('home')
   const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [isMuted, setIsMuted] = useState(true)
@@ -92,15 +90,15 @@ export function App() {
 
   return (
     <ClickSpark
-      sparkColor={['#DC0000', '#FFFFFF', '#B4B4BC', '#5A5A62']}
-      sparkSize={14}
-      sparkRadius={32}
-      sparkCount={8}
-      sparkWidth={1.5}
-      duration={400}
-      glow={0}
-      ring={false}
-      className="bg-ink min-h-screen text-graphite-200"
+      sparkColor={['#FF2800', '#FED500', '#FFFFFF', '#CD212A', '#E5A91E']}
+      sparkSize={18}
+      sparkRadius={42}
+      sparkCount={14}
+      sparkWidth={2.5}
+      duration={550}
+      glow={0.85}
+      ring={true}
+      className="bg-[#07080C] min-h-screen text-white"
     >
       {/* High-Tech Diagnostic Boot / Loading Screen */}
       {showSplash && (
@@ -125,47 +123,38 @@ export function App() {
         />
 
         {/* Dedicated F1 Dashboard Route Dispatcher */}
-        <main className="flex-1 w-full pt-14">
-          <div
-            key={currentRoute}
-            className="w-full animate-in fade-in duration-200 transition-all"
-            style={{
-              animationDuration: '200ms',
-              animationTimingFunction: 'cubic-bezier(0.2, 0.7, 0.2, 1)',
-            }}
-          >
-            {/* Primary F1 Dashboard (Home) */}
-            {currentRoute === 'home' && <PitWallCommandView />}
+        <main className="flex-1 w-full">
+          {/* Primary F1 Dashboard (Home) */}
+          {currentRoute === 'home' && <PitWallCommandView />}
 
-            {/* Standalone Workstation & Video Stream */}
-            {currentRoute === 'pitwall' && <PitWallCommandView />}
-            {currentRoute === 'live-race' && <LiveRaceView />}
+          {/* Standalone Workstation & Video Stream */}
+          {currentRoute === 'pitwall' && <PitWallCommandView />}
+          {currentRoute === 'live-race' && <LiveRaceView />}
 
-            {/* Real-time Telemetry Workstations */}
-            {currentRoute === 'live-telemetry' && <LiveTelemetryView />}
-            {currentRoute === 'live-telemetry-ferrari' && <FerrariTelemetryCommandView />}
-            {currentRoute === 'compare' && <TelemetryCompareView />}
+          {/* Real-time Telemetry Workstations */}
+          {currentRoute === 'live-telemetry' && <LiveTelemetryView />}
+          {currentRoute === 'live-telemetry-ferrari' && <FerrariTelemetryCommandView />}
+          {currentRoute === 'compare' && <TelemetryCompareView />}
 
-            {/* Core F1 Racing Information Hubs */}
-            {currentRoute === 'standings' && <StandingsView />}
-            {currentRoute === 'calendar' && <CalendarView />}
-            {currentRoute === 'circuits' && <CircuitsView />}
-            {currentRoute === 'news' && <NewsView />}
-            {currentRoute === 'results' && <ResultsView />}
-            {currentRoute === 'teams' && <TeamsView />}
-            {currentRoute === 'drivers' && <DriversView />}
+          {/* Core F1 Racing Information Hubs */}
+          {currentRoute === 'standings' && <StandingsView />}
+          {currentRoute === 'calendar' && <CalendarView />}
+          {currentRoute === 'circuits' && <CircuitsView />}
+          {currentRoute === 'news' && <NewsView />}
+          {currentRoute === 'results' && <ResultsView />}
+          {currentRoute === 'teams' && <TeamsView />}
+          {currentRoute === 'drivers' && <DriversView />}
 
-            {/* Scuderia Ferrari Fan Hub */}
-            {currentRoute === 'ferrari-hub' && <FerrariHubView audioEngine={audioEngine} />}
+          {/* Scuderia Ferrari Fan Hub (Lewis Hamilton #44 & Charles Leclerc #16) */}
+          {currentRoute === 'ferrari-hub' && <FerrariHubView audioEngine={audioEngine} />}
 
-            {/* Admin & Video Stream Configuration */}
-            {currentRoute === 'admin' && <AdminDashboardView />}
+          {/* Admin & Video Stream Configuration */}
+          {currentRoute === 'admin' && <AdminDashboardView />}
 
-            {/* Ferrari 404 Gravel Trap View */}
-            {currentRoute === '404' && (
-              <FerrariNotFoundView onNavigate={navigateTo} audioEngine={audioEngine} />
-            )}
-          </div>
+          {/* Ferrari 404 Gravel Trap View */}
+          {currentRoute === '404' && (
+            <FerrariNotFoundView onNavigate={navigateTo} audioEngine={audioEngine} />
+          )}
         </main>
 
         {/* Global Footer */}

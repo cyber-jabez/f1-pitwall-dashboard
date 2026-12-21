@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import confetti from 'canvas-confetti'
 import { Wrench, Timer, Disc, AlertTriangle, CheckCircle2, RotateCcw, Flame, Radio, Zap } from 'lucide-react'
 import { FerrariAudioEngine } from '../audio/WebAudioEngine'
+import ShinyText from '../reactbits/ShinyText'
 import StarBorder from '../reactbits/StarBorder'
 
 interface PitStopChallengeProps {
@@ -106,8 +107,8 @@ export const PitStopChallenge: React.FC<PitStopChallengeProps> = ({ audioEngine 
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-white uppercase mb-3">
-            SUB-2 SECOND <span className="text-[var(--rosso)]">F1 PIT STOP CHALLENGE</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-wider text-white uppercase mb-3">
+            SUB-2 SECOND <ShinyText text="F1 PIT STOP CHALLENGE" color="#FF2800" shineColor="#FED500" />
           </h2>
 
           <p className="max-w-2xl text-white/60 font-sans text-sm sm:text-base">

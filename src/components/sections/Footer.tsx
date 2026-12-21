@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowUp, MapPin } from 'lucide-react'
+import { ArrowUp, MapPin, Heart } from 'lucide-react'
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -7,69 +7,80 @@ export const Footer: React.FC = () => {
   }
 
   return (
-    <footer className="w-full bg-ink border-t border-white/[0.08] mt-auto font-mono text-xs text-graphite-400 select-none">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          
-          {/* Left: Brand Identity (5 cols) */}
-          <div className="md:col-span-5 flex flex-col gap-2.5">
+    <footer className="relative bg-[#060608] border-t border-[#292929] pt-14 pb-10 overflow-hidden text-[#858585] font-mono">
+      {/* Tricolore Top Bar */}
+      <div className="absolute top-0 left-0 right-0 h-0.5 flex">
+        <div className="w-1/3 bg-[#008C45]" />
+        <div className="w-1/3 bg-[#FFFFFF]" />
+        <div className="w-1/3 bg-[#E10600]" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+          {/* Col 1: Brand & Maranello Coordinates */}
+          <div className="md:col-span-2 flex flex-col gap-3.5">
             <div className="flex items-center gap-3">
-              <div className="w-5 h-6 bg-[#FED500] border border-black flex items-center justify-center font-display font-black text-black text-[11px]">
+              <div className="w-8 h-9 bg-[#FED500] rounded-none border border-black flex items-center justify-center font-display font-black text-black text-sm">
                 SF
               </div>
-              <span className="font-display font-bold text-sm text-white uppercase tracking-wider">
-                SCUDERIA FERRARI PIT WALL
-              </span>
+              <div>
+                <span className="font-display font-black text-lg text-white uppercase tracking-wider block">
+                  SCUDERIA FERRARI
+                </span>
+                <span className="text-[10px] font-mono text-[#FED500] tracking-widest uppercase">
+                  MARANELLO S.p.A. // TIFOSI INTELLIGENCE
+                </span>
+              </div>
             </div>
-            <p className="font-sans text-xs text-graphite-400 leading-relaxed max-w-md">
-              Official Corse Clienti telemetry workstation and timing system. Real-time data ingested via FOM SignalR Core and official FIA archives.
+
+            <p className="text-xs text-[#858585] leading-relaxed max-w-md font-sans">
+              95+ years of motorsport passion, 16 World Constructors' Championships, and the iconic screaming naturally aspirated engines of Maranello.
             </p>
-            <div className="flex items-center gap-2 text-[11px] text-graphite-400">
-              <MapPin className="w-3 h-3 text-rosso shrink-0" />
-              <span>VIA ABETONE INFERIORE 4, MARANELLO (MO) // 44.5323° N, 10.8640° E</span>
+
+            <div className="flex items-center gap-2 text-[10px] font-mono text-[#666666]">
+              <MapPin className="w-3.5 h-3.5 text-[#E10600]" />
+              <span>VIA ABETONE INFERIORE 4, MARANELLO (MO) ITALY // 44.5323° N, 10.8640° E</span>
             </div>
           </div>
 
-          {/* Center: System Telemetry Links (4 cols) */}
-          <div className="md:col-span-4 grid grid-cols-2 gap-2 text-[11px]">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-white font-bold uppercase tracking-wider mb-1">OPERATIONS</span>
-              <a href="#pitwall" className="hover:text-white transition-colors">01 // COMMAND</a>
-              <a href="#live-race" className="hover:text-white transition-colors">02 // STREAM</a>
-              <a href="#live-telemetry" className="hover:text-white transition-colors">03 // TELEMETRY</a>
-              <a href="#compare" className="hover:text-white transition-colors">04 // COMPARE</a>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <span className="text-white font-bold uppercase tracking-wider mb-1">ARCHIVES</span>
-              <a href="#standings" className="hover:text-white transition-colors">05 // STANDINGS</a>
-              <a href="#calendar" className="hover:text-white transition-colors">06 // CALENDAR</a>
-              <a href="#results" className="hover:text-white transition-colors">07 // RESULTS</a>
-              <a href="#circuits" className="hover:text-white transition-colors">08 // CIRCUITS</a>
-            </div>
+          {/* Col 2: Navigation Links */}
+          <div className="flex flex-col gap-2 font-mono text-xs">
+            <span className="text-white font-bold uppercase tracking-wider mb-1 text-[11px]">RACE OPERATIONS</span>
+            <a href="#live-race" className="text-[#858585] hover:text-[#FED500] transition-colors">01 // Live Race Stream & Tower</a>
+            <a href="#pitwall" className="text-[#858585] hover:text-[#FED500] transition-colors">02 // Pit Wall Telemetry Station</a>
+            <a href="#standings" className="text-[#858585] hover:text-[#FED500] transition-colors">03 // Standings & Constructors</a>
+            <a href="#calendar" className="text-[#858585] hover:text-[#FED500] transition-colors">04 // Official Race Calendar</a>
+            <a href="#circuits" className="text-[#858585] hover:text-[#FED500] transition-colors">05 // Grand Prix Circuit Maps</a>
+            <a href="#news" className="text-[#858585] hover:text-[#FED500] transition-colors">06 // Paddock & Scuderia News</a>
           </div>
 
-          {/* Right: Technical Controls & Back to Top (3 cols) */}
-          <div className="md:col-span-3 flex flex-col items-start md:items-end justify-between gap-4">
+          {/* Col 3: Legal & Back to Top */}
+          <div className="flex flex-col justify-between items-start md:items-end">
             <button
               onClick={scrollToTop}
-              className="h-8 px-3 border border-white/[0.08] bg-graphite-900 hover:border-white/[0.24] text-white text-[11px] font-mono transition-colors flex items-center gap-2 uppercase"
-              aria-label="Scroll to top of page"
+              className="px-4 py-2 rounded-none border border-[#292929] bg-[#111111] hover:bg-[#E10600] hover:border-[#E10600] text-white text-xs font-mono transition-colors flex items-center gap-2 uppercase font-bold"
             >
-              <span>TOP OF DESK</span>
-              <ArrowUp className="w-3 h-3 text-rosso" />
+              <span>BACK TO TOP</span>
+              <ArrowUp className="w-3.5 h-3.5" />
             </button>
-            <div className="text-[10px] text-graphite-400 text-left md:text-right">
-              <span className="block">CORSE CLIENTI ENGINE V2.0</span>
-              <span className="block text-graphite-400">AUTHENTIC TELEMETRY PROVENANCE</span>
+
+            <div className="text-[10px] font-mono text-[#666666] text-left md:text-right mt-6">
+              <span className="uppercase block font-bold text-[#858585]">COMMUNITY FAN PLATFORM</span>
+              <span className="block">ALL LOGOS & TRADEMARKS BELONG TO FERRARI S.p.A.</span>
             </div>
           </div>
-
         </div>
 
-        {/* Bottom Hairline Metadata */}
-        <div className="mt-8 pt-4 border-t border-white/[0.05] flex flex-col sm:flex-row items-center justify-between text-[11px] text-graphite-400 gap-2">
-          <span>FIA FORMULA ONE WORLD CHAMPIONSHIP DATA FEED</span>
-          <span className="tabular-nums">PORT 3001 // WEBSOCKET SIGNALR CORE</span>
+        {/* Bottom Strip */}
+        <div className="pt-5 border-t border-[#1C1F2B] flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-[#666666] gap-2">
+          <div>
+            ESSERE FERRARI // FORZA CAVALLINO RAMPANTE FOREVER
+          </div>
+
+          <div className="flex items-center gap-1.5 text-[#858585]">
+            <span>Engineered for Scuderia Ferrari Fans Worldwide</span>
+            <Heart className="w-3 h-3 text-[#E10600] fill-[#E10600]" />
+          </div>
         </div>
       </div>
     </footer>

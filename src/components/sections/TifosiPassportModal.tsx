@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react'
+import ShinyText from '../reactbits/ShinyText'
 import Magnet from '../reactbits/Magnet'
 import { ShieldCheck, Download, Award, User, Sparkles, X, Share2 } from 'lucide-react'
 
@@ -163,8 +164,8 @@ export const TifosiPassportModal: React.FC<TifosiPassportModalProps> = ({ isOpen
             <Award className="w-5 h-5 text-ferrari-red" />
           </div>
           <div>
-            <h3 className="font-display font-extrabold text-xl text-white uppercase">
-              GENERATE YOUR <span className="text-[var(--rosso)]">OFFICIAL TIFOSI PASSPORT</span>
+            <h3 className="font-display font-black text-xl text-white uppercase">
+              GENERATE YOUR <ShinyText text="OFFICIAL TIFOSI PASSPORT" speed={2.5} className="text-ferrari-yellow" />
             </h3>
             <p className="font-mono text-xs text-white/50">MARANELLO PASS // EXPORTABLE HIGH-RES BADGE</p>
           </div>

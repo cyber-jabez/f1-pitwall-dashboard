@@ -1,17 +1,21 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { DRIVERS, type Driver } from '../../data/f1Data'
+import ShinyText from '../reactbits/ShinyText'
 import { f1LiveApiClient, type F1LiveDriverTiming, type F1LiveTimingResponse } from '../../services/f1LiveApiClient'
 import { DataProvenanceBadge } from '../ui/DataProvenanceBadge'
 import type { ProvenanceMetadata } from '../../services/dataProvenance'
-import { PageHeader } from '../shell/PageHeader'
-import { Button } from '../common/Button'
-import { Badge } from '../common/Badge'
 import {
+  SlidersHorizontal,
   Activity,
+  ArrowUp,
   ChevronLeft,
   Gauge,
+  Zap,
+  Flame,
+  Radio,
+  Clock,
+  RotateCcw,
   CheckCircle2,
-  GitCompare,
 } from 'lucide-react'
 
 export const TelemetryCompareView: React.FC = () => {
@@ -137,292 +141,286 @@ export const TelemetryCompareView: React.FC = () => {
   const rpmDelta = rpmA !== null && rpmB !== null ? rpmA - rpmB : null
 
   return (
-    <div className="min-h-screen bg-[var(--ink)] text-white select-none">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <PageHeader
-          title="TELEMETRY COMPARISON"
-          subtitle="AUTHENTIC CAR SENSOR CHANNELS & MULTI-DRIVER DELTAS"
-          context={
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-xs text-[var(--graphite-300)] uppercase tracking-wider">
-                {sessionName} // {isLiveSession ? 'LIVE SECU FEED' : 'SESSION ARCHIVE'}
-              </span>
-              <a href="#pitwall">
-                <Button variant="secondary" size="sm" icon={<ChevronLeft className="w-3.5 h-3.5" />}>
-                  PIT WALL
-                </Button>
-              </a>
-            </div>
-          }
-        />
+    <div className="min-h-screen bg-[#080808] text-[#F5F5F5] pt-20 pb-16 px-4 sm:px-6 lg:px-8 select-none">
+      <div className="max-w-7xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#292929] pb-4">
+        <div>
+          <span className="font-mono text-xs text-[#858585] uppercase tracking-widest block mb-1">
+            ADVANCED TELEMETRY COMPARATOR // GENUINE CHANNEL AUDIT
+          </span>
+          <h1 className="font-display font-black text-2xl sm:text-4xl uppercase tracking-tight text-[#F5F5F5] flex items-center gap-3">
+            DRIVER <ShinyText text="HEAD-TO-HEAD COMPARISON" speed={2.5} className="text-[#FED500]" />
+          </h1>
+        </div>
 
-        {/* Quick Duel Select Bar */}
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 p-3 bg-[var(--graphite-900)] border border-white/10 text-xs font-mono">
-          <div className="flex items-center gap-2">
-            <GitCompare className="w-4 h-4 text-[var(--rosso)]" />
-            <span className="text-[var(--graphite-300)] uppercase tracking-wider text-[11px]">DUEL PRESETS:</span>
-          </div>
+        <a
+          href="#pitwall"
+          className="px-4 py-2 bg-[#1B1B1B] border border-[#292929] text-[#F5F5F5] font-mono text-xs font-bold uppercase tracking-wider hover:border-[#E10600] transition-colors flex items-center gap-1.5 rounded-none"
+        >
+          <ChevronLeft className="w-4 h-4" />
+          <span>RETURN TO WORKSTATION</span>
+        </a>
+      </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              onClick={() => {
-                setDriverAId('max-verstappen')
-                setDriverBId('lewis-hamilton')
-              }}
-              className={`px-3 py-1.5 border text-xs font-bold font-mono transition-colors ${driverAId === 'max-verstappen' && driverBId === 'lewis-hamilton'
-                  ? 'bg-[var(--rosso)]/15 border-[var(--rosso)] text-white'
-                  : 'bg-[var(--graphite-800)] border-white/10 text-[var(--graphite-300)] hover:text-white'
-                }`}
-            >
-              VERSTAPPEN (#1) VS HAMILTON (#44)
-            </button>
-            <button
-              onClick={() => {
-                setDriverAId('charles-leclerc')
-                setDriverBId('lewis-hamilton')
-              }}
-              className={`px-3 py-1.5 border text-xs font-bold font-mono transition-colors ${driverAId === 'charles-leclerc' && driverBId === 'lewis-hamilton'
-                  ? 'bg-[var(--rosso)]/15 border-[var(--rosso)] text-white'
-                  : 'bg-[var(--graphite-800)] border-white/10 text-[var(--graphite-300)] hover:text-white'
-                }`}
-            >
-              LECLERC (#16) VS HAMILTON (#44)
-            </button>
-            <button
-              onClick={() => {
-                setDriverAId('max-verstappen')
-                setDriverBId('lando-norris')
-              }}
-              className={`px-3 py-1.5 border text-xs font-bold font-mono transition-colors ${driverAId === 'max-verstappen' && driverBId === 'lando-norris'
-                  ? 'bg-[var(--rosso)]/15 border-[var(--rosso)] text-white'
-                  : 'bg-[var(--graphite-800)] border-white/10 text-[var(--graphite-300)] hover:text-white'
-                }`}
-            >
-              VERSTAPPEN (#1) VS NORRIS (#4)
-            </button>
-          </div>
+      <div className="max-w-7xl mx-auto flex flex-col gap-6">
+        {/* Quick Duel Presets */}
+        <div className="flex flex-wrap items-center gap-2 p-3 bg-[#111111] border border-[#292929] font-mono text-xs rounded-none">
+          <span className="text-[#858585] uppercase tracking-wider text-[11px] mr-2">QUICK DUEL SELECT:</span>
+          <button
+            onClick={() => {
+              setDriverAId('max-verstappen')
+              setDriverBId('lewis-hamilton')
+            }}
+            className={`px-3 py-1.5 border text-xs font-bold transition-colors rounded-none ${
+              driverAId === 'max-verstappen' && driverBId === 'lewis-hamilton'
+                ? 'bg-[#FED500]/15 border-[#FED500] text-[#FED500]'
+                : 'bg-[#1B1B1B] border-[#292929] text-[#858585] hover:text-[#F5F5F5]'
+            }`}
+          >
+            VERSTAPPEN (#1) VS HAMILTON (#44)
+          </button>
+          <button
+            onClick={() => {
+              setDriverAId('charles-leclerc')
+              setDriverBId('lewis-hamilton')
+            }}
+            className={`px-3 py-1.5 border text-xs font-bold transition-colors rounded-none ${
+              driverAId === 'charles-leclerc' && driverBId === 'lewis-hamilton'
+                ? 'bg-[#E10600]/15 border-[#E10600] text-[#E10600]'
+                : 'bg-[#1B1B1B] border-[#292929] text-[#858585] hover:text-[#F5F5F5]'
+            }`}
+          >
+            LECLERC (#16) VS HAMILTON (#44) // FERRARI
+          </button>
+          <button
+            onClick={() => {
+              setDriverAId('max-verstappen')
+              setDriverBId('lando-norris')
+            }}
+            className={`px-3 py-1.5 border text-xs font-bold transition-colors rounded-none ${
+              driverAId === 'max-verstappen' && driverBId === 'lando-norris'
+                ? 'bg-cyan-500/15 border-cyan-400 text-cyan-400'
+                : 'bg-[#1B1B1B] border-[#292929] text-[#858585] hover:text-[#F5F5F5]'
+            }`}
+          >
+            VERSTAPPEN (#1) VS NORRIS (#4)
+          </button>
         </div>
 
         {/* Provenance Badge */}
         {provenance && (
-          <div className="mb-6">
-            <DataProvenanceBadge
-              provenance={provenance}
-              title={`SECU Comparison // ${sessionName} (${isLiveSession ? 'LIVE TELEMETRY STREAM' : 'HISTORICAL SECU AUDIT'})`}
-            />
-          </div>
+          <DataProvenanceBadge
+            provenance={provenance}
+            title={`Session Comparison // ${sessionName} (${isLiveSession ? 'LIVE STREAM' : 'HISTORICAL SESSION SNAPSHOT'})`}
+          />
         )}
 
-        {/* Driver Selector Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 font-mono text-xs">
+        {/* Driver Selectors */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-mono text-xs">
           {/* Driver A Selector */}
-          <div className="p-4 bg-[var(--graphite-900)] border-l-2 border-l-[var(--rosso)] border border-white/10">
-            <div className="flex items-center justify-between mb-2">
-              <label className="text-[var(--rosso)] font-bold uppercase tracking-wider text-[11px]">
-                DRIVER 1 // BENCHMARK (A)
-              </label>
-              <span className="text-[10px] text-[var(--graphite-400)]">SECU CHANNEL A</span>
-            </div>
+          <div className="p-4 bg-[#111111] border-l-2 border-l-[#E10600] border border-[#292929] rounded-none">
+            <label className="block text-[#E10600] font-bold uppercase mb-2">
+              DRIVER 1 (PRIMARY)
+            </label>
             <select
               value={driverAId}
               onChange={(e) => setDriverAId(e.target.value)}
-              className="w-full bg-[var(--graphite-800)] border border-white/15 px-3 py-2 text-white font-mono text-xs uppercase tracking-wider focus:outline-none focus:border-[var(--rosso)] cursor-pointer"
+              className="w-full bg-[#1B1B1B] border border-[#292929] px-4 py-2.5 text-white font-display font-bold uppercase tracking-wider focus:outline-none focus:border-[#E10600] rounded-none cursor-pointer"
             >
               {DRIVERS.map((d) => (
                 <option key={d.id} value={d.id}>
-                  #{d.number} {d.name.toUpperCase()} ({d.team.toUpperCase()})
+                  #{d.number} {d.name} ({d.team})
                 </option>
               ))}
             </select>
           </div>
 
           {/* Driver B Selector */}
-          <div className="p-4 bg-[var(--graphite-900)] border-l-2 border-l-[var(--blue)] border border-white/10">
-            <div className="flex items-center justify-between mb-2">
-              <label className="text-[var(--blue)] font-bold uppercase tracking-wider text-[11px]">
-                DRIVER 2 // COMPARISON (B)
-              </label>
-              <span className="text-[10px] text-[var(--graphite-400)]">SECU CHANNEL B</span>
-            </div>
+          <div className="p-4 bg-[#111111] border-l-2 border-l-[#FED500] border border-[#292929] rounded-none">
+            <label className="block text-[#FED500] font-bold uppercase mb-2">
+              DRIVER 2 (COMPARISON)
+            </label>
             <select
               value={driverBId}
               onChange={(e) => setDriverBId(e.target.value)}
-              className="w-full bg-[var(--graphite-800)] border border-white/15 px-3 py-2 text-white font-mono text-xs uppercase tracking-wider focus:outline-none focus:border-[var(--blue)] cursor-pointer"
+              className="w-full bg-[#1B1B1B] border border-[#292929] px-4 py-2.5 text-white font-display font-bold uppercase tracking-wider focus:outline-none focus:border-[#FED500] rounded-none cursor-pointer"
             >
               {DRIVERS.map((d) => (
                 <option key={d.id} value={d.id}>
-                  #{d.number} {d.name.toUpperCase()} ({d.team.toUpperCase()})
+                  #{d.number} {d.name} ({d.team})
                 </option>
               ))}
             </select>
           </div>
         </div>
 
-        {/* Live Car Sensor Channels Comparison */}
-        <div className="p-6 bg-[var(--graphite-900)] border border-white/10 mb-6 font-mono text-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-6">
+        {/* Genuine Telemetry Channels Comparison Card */}
+        <div className="p-6 bg-[#111111] border border-[#292929] font-mono text-xs rounded-none">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#292929] pb-4 mb-6">
             <div className="flex items-center gap-2">
-              <Gauge className="w-4 h-4 text-[var(--rosso)]" />
-              <h2 className="font-display font-bold text-lg text-white uppercase tracking-tight">
-                AUTHENTIC SENSOR CHANNELS // {sessionName.toUpperCase()}
+              <Gauge className="w-5 h-5 text-[#E10600]" />
+              <h2 className="font-display font-black text-xl text-[#F5F5F5] uppercase tracking-tight">
+                GENUINE CAR SENSOR CHANNELS // {sessionName.toUpperCase()}
               </h2>
             </div>
-            <div className="flex items-center gap-2 text-[11px] text-[var(--graphite-300)]">
-              <span className="w-1.5 h-1.5 bg-emerald-500" />
-              <span>FOM SECU TELEMETRY · ZERO SYNTHETIC CURVES</span>
+            <div className="flex items-center gap-2 text-[11px] text-[#858585]">
+              <span className="w-2 h-2 rounded-none bg-emerald-500" />
+              <span>AUTHENTIC FOM SECU / OPENF1 READINGS ONLY</span>
             </div>
           </div>
 
           {/* Side-by-side Telemetry Channel Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             {/* Driver A Telemetry Status */}
-            <div className="md:col-span-3 flex flex-col items-center md:items-start p-4 bg-[var(--graphite-800)] border border-white/10">
-              <div className="flex items-baseline gap-2">
-                <span className="text-4xl font-display font-extrabold text-[var(--rosso)] tabular-nums">#{driverA.number}</span>
-                <span className="text-xs text-[var(--graphite-400)] font-mono">PRIMARY</span>
-              </div>
-              <h3 className="font-display font-bold text-base text-white uppercase tracking-tight mt-1">{driverA.name}</h3>
-              <span className="text-[var(--graphite-300)] text-[11px]">{driverA.team}</span>
-              <div className="mt-4 flex items-center gap-2">
-                <span className="text-[10px] px-2 py-0.5 bg-[var(--ink)] border border-white/10 text-[var(--graphite-200)] tabular-nums">
-                  P{timingA?.position || '—'}
+            <div className="flex flex-col items-center md:items-start p-4 bg-[#1B1B1B] border border-[#292929] rounded-none">
+              <span className="text-3xl font-display font-black text-[#E10600] tabular-nums">#{driverA.number}</span>
+              <h3 className="font-display font-bold text-lg text-white uppercase">{driverA.name}</h3>
+              <span className="text-[#858585] text-[11px]">{driverA.team}</span>
+              <div className="mt-3 flex items-center gap-2">
+                <span className="text-[10px] px-2 py-0.5 bg-[#111111] border border-[#292929] text-[#D8D8D8] rounded-none tabular-nums">
+                  POS: {timingA?.position || 'N/A'}
                 </span>
-                <span className="text-[10px] px-2 py-0.5 bg-[var(--ink)] border border-white/10 text-[var(--graphite-200)]">
-                  TYRE: {timingA?.tyre_compound || '—'}
+                <span className="text-[10px] px-2 py-0.5 bg-[#111111] border border-[#292929] text-[#D8D8D8] rounded-none">
+                  TYRE: {timingA?.tyre_compound || 'N/A'}
                 </span>
               </div>
             </div>
 
             {/* Channels & Deltas Center */}
-            <div className="md:col-span-6 flex flex-col gap-2">
+            <div className="flex flex-col gap-2">
               {/* Speed */}
-              <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
-                <span className="font-mono font-bold text-[var(--rosso)] text-sm tabular-nums text-left">
-                  {speedA !== null ? `${speedA} KM/H` : '—'}
+              <div className="flex justify-between items-center bg-[#1B1B1B] p-2.5 border border-[#292929] rounded-none">
+                <span className="font-bold text-[#E10600] text-sm tabular-nums">
+                  {speedA !== null ? `${speedA} KM/H` : 'N/A'}
                 </span>
                 <div className="flex flex-col items-center">
-                  <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider">SPEED</span>
+                  <span className="text-[#858585] uppercase text-[10px]">SPEED</span>
                   {speedDelta !== null && (
                     <span
-                      className={`text-[10px] font-mono font-bold tabular-nums ${speedDelta > 0 ? 'text-[var(--rosso)]' : speedDelta < 0 ? 'text-[var(--blue)]' : 'text-[var(--graphite-400)]'
-                        }`}
+                      className={`text-[10px] font-bold tabular-nums ${
+                        speedDelta > 0 ? 'text-[#E10600]' : speedDelta < 0 ? 'text-[#FED500]' : 'text-[#858585]'
+                      }`}
                     >
-                      {speedDelta > 0 ? `+${speedDelta} (A)` : `${speedDelta} (B)`}
+                      {speedDelta > 0 ? `+${speedDelta} (D1)` : `${speedDelta} (D2)`}
                     </span>
                   )}
                 </div>
-                <span className="font-mono font-bold text-[var(--blue)] text-sm tabular-nums text-right">
-                  {speedB !== null ? `${speedB} KM/H` : '—'}
+                <span className="font-bold text-[#FED500] text-sm tabular-nums">
+                  {speedB !== null ? `${speedB} KM/H` : 'N/A'}
                 </span>
               </div>
 
               {/* Throttle */}
-              <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
-                <span className="font-mono font-bold text-[var(--rosso)] text-sm tabular-nums text-left">
-                  {throttleA !== null ? `${throttleA}%` : '—'}
+              <div className="flex justify-between items-center bg-[#1B1B1B] p-2.5 border border-[#292929] rounded-none">
+                <span className="font-bold text-[#E10600] text-sm tabular-nums">
+                  {throttleA !== null ? `${throttleA}%` : 'N/A'}
                 </span>
                 <div className="flex flex-col items-center">
-                  <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider">THROTTLE</span>
+                  <span className="text-[#858585] uppercase text-[10px]">THROTTLE</span>
                   {throttleDelta !== null && (
                     <span
-                      className={`text-[10px] font-mono font-bold tabular-nums ${throttleDelta > 0 ? 'text-[var(--rosso)]' : throttleDelta < 0 ? 'text-[var(--blue)]' : 'text-[var(--graphite-400)]'
-                        }`}
+                      className={`text-[10px] font-bold tabular-nums ${
+                        throttleDelta > 0 ? 'text-[#E10600]' : throttleDelta < 0 ? 'text-[#FED500]' : 'text-[#858585]'
+                      }`}
                     >
                       {throttleDelta > 0 ? `+${throttleDelta}%` : `${throttleDelta}%`}
                     </span>
                   )}
                 </div>
-                <span className="font-mono font-bold text-[var(--blue)] text-sm tabular-nums text-right">
-                  {throttleB !== null ? `${throttleB}%` : '—'}
+                <span className="font-bold text-[#FED500] text-sm tabular-nums">
+                  {throttleB !== null ? `${throttleB}%` : 'N/A'}
                 </span>
               </div>
 
               {/* Brake */}
-              <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
-                <span className="font-mono font-bold text-[var(--rosso)] text-sm tabular-nums text-left">
-                  {brakeA !== null ? (brakeA > 0 ? `${brakeA}%` : 'OFF') : '—'}
+              <div className="flex justify-between items-center bg-[#1B1B1B] p-2.5 border border-[#292929] rounded-none">
+                <span className="font-bold text-[#E10600] text-sm tabular-nums">
+                  {brakeA !== null ? (brakeA > 0 ? `${brakeA}%` : 'OFF') : 'N/A'}
                 </span>
-                <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider text-center">BRAKE</span>
-                <span className="font-mono font-bold text-[var(--blue)] text-sm tabular-nums text-right">
-                  {brakeB !== null ? (brakeB > 0 ? `${brakeB}%` : 'OFF') : '—'}
+                <span className="text-[#858585] uppercase text-[10px]">BRAKE</span>
+                <span className="font-bold text-[#FED500] text-sm tabular-nums">
+                  {brakeB !== null ? (brakeB > 0 ? `${brakeB}%` : 'OFF') : 'N/A'}
                 </span>
               </div>
 
               {/* Gear */}
-              <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
-                <span className="font-mono font-bold text-[var(--rosso)] text-sm tabular-nums text-left">
-                  {gearA !== null ? (gearA === 0 ? 'N' : `G${gearA}`) : '—'}
+              <div className="flex justify-between items-center bg-[#1B1B1B] p-2.5 border border-[#292929] rounded-none">
+                <span className="font-bold text-[#E10600] text-sm tabular-nums">
+                  {gearA !== null ? (gearA === 0 ? 'N' : `G${gearA}`) : 'N/A'}
                 </span>
-                <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider text-center">GEAR</span>
-                <span className="font-mono font-bold text-[var(--blue)] text-sm tabular-nums text-right">
-                  {gearB !== null ? (gearB === 0 ? 'N' : `G${gearB}`) : '—'}
+                <span className="text-[#858585] uppercase text-[10px]">GEAR</span>
+                <span className="font-bold text-[#FED500] text-sm tabular-nums">
+                  {gearB !== null ? (gearB === 0 ? 'N' : `G${gearB}`) : 'N/A'}
                 </span>
               </div>
 
               {/* Engine RPM */}
-              <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
-                <span className="font-mono font-bold text-[var(--rosso)] text-sm tabular-nums text-left">
-                  {rpmA !== null ? `${rpmA}` : '—'}
+              <div className="flex justify-between items-center bg-[#1B1B1B] p-2.5 border border-[#292929] rounded-none">
+                <span className="font-bold text-[#E10600] text-sm tabular-nums">
+                  {rpmA !== null ? `${rpmA} RPM` : 'N/A'}
                 </span>
                 <div className="flex flex-col items-center">
-                  <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider">RPM</span>
+                  <span className="text-[#858585] uppercase text-[10px]">ENGINE RPM</span>
                   {rpmDelta !== null && (
                     <span
-                      className={`text-[10px] font-mono font-bold tabular-nums ${rpmDelta > 0 ? 'text-[var(--rosso)]' : rpmDelta < 0 ? 'text-[var(--blue)]' : 'text-[var(--graphite-400)]'
-                        }`}
+                      className={`text-[10px] font-bold tabular-nums ${
+                        rpmDelta > 0 ? 'text-[#E10600]' : rpmDelta < 0 ? 'text-[#FED500]' : 'text-[#858585]'
+                      }`}
                     >
                       {rpmDelta > 0 ? `+${rpmDelta}` : `${rpmDelta}`}
                     </span>
                   )}
                 </div>
-                <span className="font-mono font-bold text-[var(--blue)] text-sm tabular-nums text-right">
-                  {rpmB !== null ? `${rpmB}` : '—'}
+                <span className="font-bold text-[#FED500] text-sm tabular-nums">
+                  {rpmB !== null ? `${rpmB} RPM` : 'N/A'}
                 </span>
               </div>
 
               {/* DRS */}
-              <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
+              <div className="flex justify-between items-center bg-[#1B1B1B] p-2.5 border border-[#292929] rounded-none">
                 <span
-                  className={`font-mono font-bold text-xs text-left ${drsA !== null && drsA > 0 ? 'text-emerald-400' : 'text-[var(--graphite-400)]'
-                    }`}
+                  className={`font-bold text-xs px-2 py-0.5 rounded-none ${
+                    drsA !== null && drsA > 0
+                      ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                      : 'text-[#858585]'
+                  }`}
                 >
-                  {drsA !== null ? (drsA > 0 ? 'ACTIVE' : 'OFF') : '—'}
+                  {drsA !== null ? (drsA > 0 ? 'ACTIVE' : 'OFF') : 'N/A'}
                 </span>
-                <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider text-center">DRS STATUS</span>
+                <span className="text-[#858585] uppercase text-[10px]">DRS STATUS</span>
                 <span
-                  className={`font-mono font-bold text-xs text-right ${drsB !== null && drsB > 0 ? 'text-emerald-400' : 'text-[var(--graphite-400)]'
-                    }`}
+                  className={`font-bold text-xs px-2 py-0.5 rounded-none ${
+                    drsB !== null && drsB > 0
+                      ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40'
+                      : 'text-[#858585]'
+                  }`}
                 >
-                  {drsB !== null ? (drsB > 0 ? 'ACTIVE' : 'OFF') : '—'}
+                  {drsB !== null ? (drsB > 0 ? 'ACTIVE' : 'OFF') : 'N/A'}
                 </span>
               </div>
 
               {/* Best Lap Time */}
-              <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
-                <span className="font-mono font-bold text-[var(--rosso)] text-xs tabular-nums text-left">
-                  {timingA?.best_lap_time || '—'}
+              <div className="flex justify-between items-center bg-[#1B1B1B] p-2.5 border border-[#292929] rounded-none">
+                <span className="font-bold text-[#E10600] text-xs tabular-nums">
+                  {timingA?.best_lap_time || 'N/A'}
                 </span>
-                <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider text-center">BEST LAP</span>
-                <span className="font-mono font-bold text-[var(--blue)] text-xs tabular-nums text-right">
-                  {timingB?.best_lap_time || '—'}
+                <span className="text-[#858585] uppercase text-[10px]">BEST LAP TIME</span>
+                <span className="font-bold text-[#FED500] text-xs tabular-nums">
+                  {timingB?.best_lap_time || 'N/A'}
                 </span>
               </div>
             </div>
 
             {/* Driver B Telemetry Status */}
-            <div className="md:col-span-3 flex flex-col items-center md:items-end p-4 bg-[var(--graphite-800)] border border-white/10">
-              <div className="flex items-baseline gap-2">
-                <span className="text-xs text-[var(--graphite-400)] font-mono">COMPARISON</span>
-                <span className="text-4xl font-display font-extrabold text-[var(--blue)] tabular-nums">#{driverB.number}</span>
-              </div>
-              <h3 className="font-display font-bold text-base text-white uppercase tracking-tight mt-1">{driverB.name}</h3>
-              <span className="text-[var(--graphite-300)] text-[11px]">{driverB.team}</span>
-              <div className="mt-4 flex items-center gap-2">
-                <span className="text-[10px] px-2 py-0.5 bg-[var(--ink)] border border-white/10 text-[var(--graphite-200)] tabular-nums">
-                  P{timingB?.position || '—'}
+            <div className="flex flex-col items-center md:items-end p-4 bg-[#1B1B1B] border border-[#292929] rounded-none">
+              <span className="text-3xl font-display font-black text-[#FED500] tabular-nums">#{driverB.number}</span>
+              <h3 className="font-display font-bold text-lg text-white uppercase">{driverB.name}</h3>
+              <span className="text-[#858585] text-[11px]">{driverB.team}</span>
+              <div className="mt-3 flex items-center gap-2">
+                <span className="text-[10px] px-2 py-0.5 bg-[#111111] border border-[#292929] text-[#D8D8D8] rounded-none tabular-nums">
+                  POS: {timingB?.position || 'N/A'}
                 </span>
-                <span className="text-[10px] px-2 py-0.5 bg-[var(--ink)] border border-white/10 text-[var(--graphite-200)]">
-                  TYRE: {timingB?.tyre_compound || '—'}
+                <span className="text-[10px] px-2 py-0.5 bg-[#111111] border border-[#292929] text-[#D8D8D8] rounded-none">
+                  TYRE: {timingB?.tyre_compound || 'N/A'}
                 </span>
               </div>
             </div>
@@ -430,73 +428,66 @@ export const TelemetryCompareView: React.FC = () => {
         </div>
 
         {/* Head-to-Head Statistics Comparison Card (Preserved Career Metrics) */}
-        <div className="p-6 bg-[var(--graphite-900)] border border-white/10 mb-6 font-mono text-xs">
-          <div className="border-b border-white/10 pb-4 mb-6">
-            <h2 className="font-display font-bold text-lg text-white uppercase tracking-tight">
-              CAREER HEAD-TO-HEAD BENCHMARK
-            </h2>
-            <p className="text-[var(--graphite-400)] text-xs">OFFICIAL FIA CAREER METRIC TOTALS</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div className="p-6 bg-[#111111] border border-[#292929] rounded-none">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             {/* Driver A Profile */}
-            <div className="md:col-span-3 text-center md:text-left flex flex-col items-center md:items-start">
-              <span className="text-4xl font-display font-extrabold text-[var(--rosso)] tabular-nums">#{driverA.number}</span>
-              <h3 className="font-display font-bold text-lg text-white uppercase tracking-tight">{driverA.name}</h3>
-              <span className="font-mono text-xs text-[var(--graphite-300)]">{driverA.team}</span>
+            <div className="text-center md:text-left flex flex-col items-center md:items-start">
+              <span className="text-4xl font-display font-black text-[#E10600] tabular-nums">#{driverA.number}</span>
+              <h3 className="font-display font-black text-2xl text-white uppercase">{driverA.name}</h3>
+              <span className="font-mono text-xs text-[#858585]">{driverA.team}</span>
             </div>
 
             {/* Metrics Center */}
-            <div className="md:col-span-6 flex flex-col gap-2">
-              <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
-                <span className="font-mono font-bold text-[var(--rosso)] text-sm tabular-nums text-left">{driverA.wins}</span>
-                <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider text-center">GRAND PRIX WINS</span>
-                <span className="font-mono font-bold text-[var(--blue)] text-sm tabular-nums text-right">{driverB.wins}</span>
+            <div className="flex flex-col gap-2 font-mono text-xs">
+              <div className="flex justify-between items-center bg-[#1B1B1B] p-2.5 border border-[#292929] rounded-none">
+                <span className="font-bold text-[#E10600] tabular-nums">{driverA.wins}</span>
+                <span className="text-[#858585] uppercase">GRAND PRIX WINS</span>
+                <span className="font-bold text-[#FED500] tabular-nums">{driverB.wins}</span>
               </div>
-              <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
-                <span className="font-mono font-bold text-[var(--rosso)] text-sm tabular-nums text-left">{driverA.poles}</span>
-                <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider text-center">POLE POSITIONS</span>
-                <span className="font-mono font-bold text-[var(--blue)] text-sm tabular-nums text-right">{driverB.poles}</span>
+              <div className="flex justify-between items-center bg-[#1B1B1B] p-2.5 border border-[#292929] rounded-none">
+                <span className="font-bold text-[#E10600] tabular-nums">{driverA.poles}</span>
+                <span className="text-[#858585] uppercase">POLE POSITIONS</span>
+                <span className="font-bold text-[#FED500] tabular-nums">{driverB.poles}</span>
               </div>
-              <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
-                <span className="font-mono font-bold text-[var(--rosso)] text-sm tabular-nums text-left">{driverA.podiums}</span>
-                <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider text-center">PODIUM FINISHES</span>
-                <span className="font-mono font-bold text-[var(--blue)] text-sm tabular-nums text-right">{driverB.podiums}</span>
+              <div className="flex justify-between items-center bg-[#1B1B1B] p-2.5 border border-[#292929] rounded-none">
+                <span className="font-bold text-[#E10600] tabular-nums">{driverA.podiums}</span>
+                <span className="text-[#858585] uppercase">PODIUM FINISHES</span>
+                <span className="font-bold text-[#FED500] tabular-nums">{driverB.podiums}</span>
               </div>
-              <div className="grid grid-cols-3 items-center bg-[var(--graphite-800)] p-2.5 border border-white/10">
-                <span className="font-mono font-bold text-[var(--rosso)] text-sm tabular-nums text-left">{driverA.careerPoints}</span>
-                <span className="text-[var(--graphite-400)] uppercase text-[10px] tracking-wider text-center">CAREER POINTS</span>
-                <span className="font-mono font-bold text-[var(--blue)] text-sm tabular-nums text-right">{driverB.careerPoints}</span>
+              <div className="flex justify-between items-center bg-[#1B1B1B] p-2.5 border border-[#292929] rounded-none">
+                <span className="font-bold text-[#E10600] tabular-nums">{driverA.careerPoints}</span>
+                <span className="text-[#858585] uppercase">CAREER POINTS</span>
+                <span className="font-bold text-[#FED500] tabular-nums">{driverB.careerPoints}</span>
               </div>
             </div>
 
             {/* Driver B Profile */}
-            <div className="md:col-span-3 text-center md:text-right flex flex-col items-center md:items-end">
-              <span className="text-4xl font-display font-extrabold text-[var(--blue)] tabular-nums">#{driverB.number}</span>
-              <h3 className="font-display font-bold text-lg text-white uppercase tracking-tight">{driverB.name}</h3>
-              <span className="font-mono text-xs text-[var(--graphite-300)]">{driverB.team}</span>
+            <div className="text-center md:text-right flex flex-col items-center md:items-end">
+              <span className="text-4xl font-display font-black text-[#FED500] tabular-nums">#{driverB.number}</span>
+              <h3 className="font-display font-black text-2xl text-white uppercase">{driverB.name}</h3>
+              <span className="font-mono text-xs text-[#858585]">{driverB.team}</span>
             </div>
           </div>
         </div>
 
         {/* Speed vs Distance Overlay Status Card */}
-        <div className="p-6 bg-[var(--graphite-900)] border border-white/10 font-mono text-xs">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
-            <h3 className="font-display font-bold text-base text-white uppercase tracking-tight">
-              TELEMETRY SPECIFICATION & PROVENANCE
+        <div className="p-6 bg-[#111111] border border-[#292929] font-mono text-xs rounded-none">
+          <div className="flex justify-between items-center mb-4">
+            <h3 className="font-display font-black text-lg text-white uppercase">
+              SPEED TRACE TELEMETRY STATUS
             </h3>
-            <span className="text-[var(--graphite-400)] text-[11px]">DISCRETE SECU RECORDING</span>
+            <span className="text-[#858585]">STATUS: ZERO SYNTHETIC DATA</span>
           </div>
 
-          <div className="p-6 bg-[var(--graphite-800)] border border-white/10 flex flex-col items-center text-center gap-2">
-            <Activity className="w-6 h-6 text-[var(--rosso)] mb-1" />
-            <span className="font-mono font-bold text-white text-xs uppercase tracking-wider">
+          <div className="w-full bg-[#1B1B1B] p-8 border border-[#292929] text-center flex flex-col items-center gap-3 rounded-none">
+            <Activity className="w-8 h-8 text-[#858585]/40" />
+            <span className="font-bold text-white text-sm">
               {isLiveSession
                 ? 'CONTINUOUS LIVE CAR SENSOR TELEMETRY STREAMING'
-                : 'HISTORICAL SECU CHANNELS DISPLAYED FROM SESSION LOGS'}
+                : 'HISTORICAL SPEED DELTA & SECU CHANNELS DISPLAYED ABOVE'}
             </span>
-            <p className="text-[var(--graphite-300)] text-xs max-w-xl leading-relaxed">
-              Car channels (Speed, Throttle, Brake, Gear, RPM, DRS) are sourced directly from verified telemetry feeds ({sessionName}). Under strict motorsport telemetry standards, discrete sensor measurements are rendered faithfully without synthetic spline fabrication.
+            <p className="text-[#858585] text-xs max-w-lg leading-relaxed">
+              Car channels (Speed, Throttle, Brake, Gear, RPM, DRS) are sourced directly from verified telemetry feeds ({sessionName}). In strict accordance with the zero-fabrication policy, imaginary continuous curves are never interpolated when discrete sensor telemetry is captured.
             </p>
           </div>
         </div>

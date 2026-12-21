@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Flame, Compass, ChevronDown, Zap } from 'lucide-react'
 import Hyperspeed from '../reactbits/Hyperspeed'
+import ShinyText from '../reactbits/ShinyText'
 import TrueFocus from '../reactbits/TrueFocus'
 import BlurText from '../reactbits/BlurText'
 import CountUp from '../reactbits/CountUp'
@@ -56,12 +57,16 @@ export const Hero: React.FC<HeroProps> = ({ onRevEngine }) => {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 px-3 py-1 bg-[var(--graphite-900)] border border-white/10 mb-6"
+          className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#111111] border border-[#292929] mb-6"
         >
-          <span className="w-1.5 h-1.5 bg-[var(--rosso)]" />
-          <span className="text-[10px] font-mono tracking-widest uppercase text-white font-bold">
-            MARANELLO S.p.A. // OFFICIAL TIFOSI INTELLIGENCE
-          </span>
+          <span className="w-2 h-2 rounded-none bg-[#E10600] animate-pulse" />
+          <ShinyText
+            text="MARANELLO S.p.A. // OFFICIAL TIFOSI INTELLIGENCE"
+            color="#FFFFFF"
+            shineColor="#FED500"
+            speed={3}
+            className="text-[10px] font-mono tracking-widest uppercase"
+          />
         </motion.div>
 
         {/* Headline: TrueFocus ReactBits Component */}

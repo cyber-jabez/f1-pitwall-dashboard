@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { TEAMS, Team } from '../../data/f1Data'
-import { PageHeader } from '../shell/PageHeader'
-import { StatBlock, StatGrid, Select } from '../common'
+import ShinyText from '../reactbits/ShinyText'
+import { SlidersHorizontal } from 'lucide-react'
 
 export const TeamsView: React.FC = () => {
   const [selectedTeam, setSelectedTeam] = useState<Team>(TEAMS[0])
@@ -12,247 +12,136 @@ export const TeamsView: React.FC = () => {
   const teamB = TEAMS.find((t) => t.id === compareTeamB) || TEAMS[1]
 
   return (
-    <div className="min-h-screen bg-ink text-graphite-200 py-6">
-      {/* Standard Page Header */}
-      <PageHeader
-        eyebrow="WORLD CONSTRUCTORS CHAMPIONSHIP // 10 ENTRANTS"
-        title="CONSTRUCTORS & TEAMS"
-        subtitle="Chassis engineering, power units, factory headquarters, and constructor championship records."
-      />
-
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
-        
-        {/* Selected Team Hero Profile */}
-        <div className="border border-white/[0.08] bg-graphite-900 p-6 sm:p-8">
-          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-white/[0.08]">
-            <div className="flex items-start gap-4">
-              {/* 3px Team Identification Bar */}
-              <div
-                className="w-1.5 h-16 shrink-0"
-                style={{ backgroundColor: selectedTeam.color }}
-              />
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-graphite-400">
-                    BASE: {selectedTeam.base}
-                  </span>
-                  <span className="text-graphite-600">//</span>
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-white">
-                    PU: {selectedTeam.powerUnit}
-                  </span>
-                </div>
-                <h2 className="font-display font-bold text-3xl sm:text-4xl text-white uppercase tracking-tight leading-none">
-                  {selectedTeam.name}
-                </h2>
-              </div>
-            </div>
-
-            {/* Team Technical Personnel */}
-            <div className="flex items-center gap-4 font-mono text-xs text-graphite-400">
-              <div className="p-2 border border-white/[0.08] bg-graphite-800">
-                <span className="block text-[10px] text-graphite-400 uppercase">TEAM PRINCIPAL</span>
-                <span className="font-bold text-white text-sm">{selectedTeam.principal}</span>
-              </div>
-              <div className="p-2 border border-white/[0.08] bg-graphite-800">
-                <span className="block text-[10px] text-graphite-400 uppercase">FACTORY HEADQUARTERS</span>
-                <span className="font-bold text-white text-sm">{selectedTeam.base}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Constructor Stat Blocks */}
-          <div className="py-6 border-b border-white/[0.08]">
-            <StatGrid columns={4}>
-              <StatBlock
-                label="CONSTRUCTORS TITLES"
-                value={selectedTeam.championships}
-                sublabel="World Championships"
-                size="md"
-              />
-              <StatBlock
-                label="GRAND PRIX WINS"
-                value={selectedTeam.wins}
-                sublabel="Race Victories"
-                size="md"
-              />
-              <StatBlock
-                label="PODIUM FINISHES"
-                value={selectedTeam.podiums}
-                sublabel="Total Podiums"
-                size="md"
-              />
-              <StatBlock
-                label="SEASON POINTS"
-                value={selectedTeam.seasonPoints}
-                sublabel="Current Championship Points"
-                size="md"
-              />
-            </StatGrid>
-          </div>
-
-          {/* Team Overview Description */}
-          <div className="pt-6 max-w-3xl">
-            <span className="text-[10px] font-mono font-bold text-graphite-400 uppercase tracking-wider block mb-2">
-              CONSTRUCTOR DOSSIER & HERITAGE
-            </span>
-            <p className="font-sans text-sm text-graphite-200 leading-relaxed">
-              {selectedTeam.description}
-            </p>
-          </div>
-        </div>
-
-        {/* 10-Constructor Grid */}
+    <div className="min-h-screen bg-[#080808] text-[#F5F5F5] pt-20 pb-16 px-4 sm:px-6 lg:px-8 font-mono">
+      {/* Editorial Header */}
+      <div className="max-w-7xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#292929] pb-4">
         <div>
-          <div className="mb-3 font-mono text-xs flex items-center justify-between border-b border-white/[0.08] pb-2">
-            <span className="text-white font-bold uppercase tracking-wider">
-              OFFICIAL 2026 CONSTRUCTORS GRID (10 TEAMS)
+          <div className="flex items-center gap-2 mb-1">
+            <span className="w-2 h-2 bg-[#E10600]" />
+            <span className="font-mono text-[10px] text-[#858585] uppercase tracking-widest block">
+              WORLD CONSTRUCTORS CHAMPIONSHIP // 10 ENTRANTS
             </span>
-            <span className="text-graphite-400">CLICK ANY TEAM TO INSPECT DOSSIER</span>
           </div>
+          <h1 className="font-display font-black text-3xl sm:text-4xl uppercase tracking-tight text-white flex items-center gap-3">
+            FORMULA 1 <ShinyText text="TEAMS & CONSTRUCTORS" speed={2.5} className="text-[#FED500]" />
+          </h1>
+        </div>
+      </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-            {TEAMS.map((team) => {
-              const isSelected = selectedTeam.id === team.id
-              const isFerrari = team.id === 'ferrari'
+      <div className="max-w-7xl mx-auto flex flex-col gap-8">
+        {/* Teams Grid Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {TEAMS.map((team) => {
+            const isSelected = selectedTeam.id === team.id
+            const isFerrari = team.id === 'ferrari'
 
-              return (
-                <div
-                  key={team.id}
-                  onClick={() => setSelectedTeam(team)}
-                  tabIndex={0}
-                  role="button"
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') setSelectedTeam(team)
-                  }}
-                  className={`group relative p-4 border cursor-pointer transition-colors duration-150 flex flex-col justify-between focus-visible:outline-none focus-visible:bg-graphite-800 ${
-                    isSelected
-                      ? 'border-rosso bg-graphite-800'
-                      : 'border-white/[0.08] bg-graphite-900 hover:border-white/[0.24] hover:bg-graphite-800/60'
-                  }`}
-                >
-                  {/* Active Indicator & Team Color Bar */}
-                  <span
-                    className="absolute left-0 top-0 bottom-0 w-[3px]"
-                    style={{ backgroundColor: team.color }}
-                  />
-
-                  <div>
-                    <div className="flex justify-between items-start mb-2 font-mono">
-                      <span className="text-[10px] text-graphite-400 uppercase">
-                        {team.base}
-                      </span>
-                      <span className="text-[10px] font-bold text-graphite-300 uppercase">
-                        {team.powerUnit}
-                      </span>
-                    </div>
-
-                    <h3 className="font-display font-bold text-lg text-white uppercase leading-snug mb-1">
-                      {team.name}
-                    </h3>
-                    <p className="font-sans text-xs text-graphite-400 line-clamp-2 leading-relaxed mb-4">
-                      {team.description}
-                    </p>
+            return (
+              <div
+                key={team.id}
+                onClick={() => setSelectedTeam(team)}
+                className={`p-5 rounded-none border cursor-pointer transition-colors flex flex-col justify-between ${
+                  isSelected
+                    ? 'bg-[#150D10] border-[#E10600] border-l-4 border-l-[#E10600]'
+                    : isFerrari
+                    ? 'bg-[#0E1017] border-[#3B1A1E] border-l-2 border-l-[#E10600] hover:border-[#E10600]'
+                    : 'bg-[#0E1017] border-[#292929] hover:border-[#444444]'
+                }`}
+              >
+                <div>
+                  <div className="flex justify-between items-start mb-3">
+                    <span className="font-mono text-[10px] text-[#858585] uppercase tracking-wider">{team.base}</span>
+                    <span className="w-3 h-3 rounded-none shrink-0" style={{ backgroundColor: team.color }} />
                   </div>
+                  <h3 className="font-display font-bold text-xl text-white uppercase mb-1 tracking-wide">{team.name}</h3>
+                  <p className="font-sans text-xs text-[#858585] mb-4 line-clamp-2 leading-relaxed">{team.description}</p>
+                </div>
 
-                  <div className="grid grid-cols-3 gap-2 font-mono text-center pt-3 border-t border-white/[0.05] text-xs">
-                    <div>
-                      <span className="text-[9px] text-graphite-400 block uppercase">TITLES</span>
-                      <span className="font-bold text-white tabular-nums">{team.championships}</span>
-                    </div>
-                    <div>
-                      <span className="text-[9px] text-graphite-400 block uppercase">WINS</span>
-                      <span className="font-bold text-white tabular-nums">{team.wins}</span>
-                    </div>
-                    <div>
-                      <span className="text-[9px] text-graphite-400 block uppercase">POINTS</span>
-                      <span className="font-bold text-white tabular-nums">{team.seasonPoints}</span>
-                    </div>
+                <div className="grid grid-cols-3 gap-2 font-mono text-center pt-3 border-t border-[#222222] text-xs">
+                  <div>
+                    <span className="text-[#858585] text-[9px] block uppercase">TITLES</span>
+                    <span className="font-bold text-[#FED500] tabular-nums">{team.championships}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#858585] text-[9px] block uppercase">WINS</span>
+                    <span className="font-bold text-white tabular-nums">{team.wins}</span>
+                  </div>
+                  <div>
+                    <span className="text-[#858585] text-[9px] block uppercase">POINTS</span>
+                    <span className="font-bold text-emerald-400 tabular-nums">{team.seasonPoints}</span>
                   </div>
                 </div>
-              )
-            })}
-          </div>
+              </div>
+            )
+          })}
         </div>
 
-        {/* Head-to-Head Constructor Comparator */}
-        <div className="border border-white/[0.08] bg-graphite-900 p-6">
-          <div className="mb-4 pb-3 border-b border-white/[0.08]">
-            <h3 className="font-display font-bold text-xl text-white uppercase tracking-wider">
-              HEAD-TO-HEAD CONSTRUCTOR COMPARATOR
-            </h3>
-            <p className="text-xs text-graphite-400 font-sans mt-0.5">
-              Direct technical and historical performance comparison between two Formula 1 constructors.
-            </p>
+        {/* Interactive Team Head-to-Head Comparison Tool */}
+        <div className="p-6 rounded-none bg-[#0B0D14] border border-[#292929] shadow-2xl">
+          <div className="flex items-center gap-2 mb-4 pb-3 border-b border-[#222222]">
+            <SlidersHorizontal className="w-4 h-4 text-[#FED500]" />
+            <h2 className="font-display font-bold text-lg text-white uppercase tracking-wider">
+              INTERACTIVE TEAM HEAD-TO-HEAD COMPARISON
+            </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            <Select
-              label="SELECT CONSTRUCTOR 1"
-              value={compareTeamA}
-              onChange={(e) => setCompareTeamA(e.target.value)}
-            >
-              {TEAMS.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.name.toUpperCase()}
-                </option>
-              ))}
-            </Select>
-
-            <Select
-              label="SELECT CONSTRUCTOR 2"
-              value={compareTeamB}
-              onChange={(e) => setCompareTeamB(e.target.value)}
-            >
-              {TEAMS.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.name.toUpperCase()}
-                </option>
-              ))}
-            </Select>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+            <div>
+              <label className="block font-mono text-[10px] text-[#858585] mb-1 uppercase tracking-wider">SELECT TEAM 1</label>
+              <select
+                value={compareTeamA}
+                onChange={(e) => setCompareTeamA(e.target.value)}
+                className="w-full bg-[#111111] border border-[#292929] rounded-none px-3 py-2 text-white font-mono text-xs focus:outline-none focus:border-[#E10600] cursor-pointer"
+              >
+                {TEAMS.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name.toUpperCase()}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block font-mono text-[10px] text-[#858585] mb-1 uppercase tracking-wider">SELECT TEAM 2</label>
+              <select
+                value={compareTeamB}
+                onChange={(e) => setCompareTeamB(e.target.value)}
+                className="w-full bg-[#111111] border border-[#292929] rounded-none px-3 py-2 text-white font-mono text-xs focus:outline-none focus:border-[#E10600] cursor-pointer"
+              >
+                {TEAMS.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name.toUpperCase()}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           {/* Comparison Table */}
-          <div className="border border-white/[0.08] divide-y divide-white/[0.05] font-mono text-xs">
-            {/* Table Header */}
-            <div className="grid grid-cols-3 p-3 bg-graphite-800 text-center font-bold">
-              <div className="font-display text-sm text-rosso uppercase">
-                {teamA.name}
-              </div>
-              <div className="text-[10px] text-graphite-400 uppercase self-center">METRIC</div>
-              <div className="font-display text-sm text-white uppercase">
-                {teamB.name}
-              </div>
-            </div>
+          <div className="grid grid-cols-3 gap-2 font-mono text-xs text-center border-t border-[#222222] pt-4">
+            <div className="font-display font-bold text-base text-[#E10600] uppercase">{teamA.name}</div>
+            <div className="text-[#858585] uppercase text-[10px] self-center">METRIC</div>
+            <div className="font-display font-bold text-base text-[#FED500] uppercase">{teamB.name}</div>
 
-            {/* Metric Rows */}
-            {[
-              { label: 'WORLD CHAMPIONSHIPS', valA: teamA.championships, valB: teamB.championships, isNumeric: true },
-              { label: 'GRAND PRIX WINS', valA: teamA.wins, valB: teamB.wins, isNumeric: true },
-              { label: 'PODIUM FINISHES', valA: teamA.podiums, valB: teamB.podiums, isNumeric: true },
-              { label: 'SEASON POINTS', valA: teamA.seasonPoints, valB: teamB.seasonPoints, isNumeric: true },
-              { label: 'POWER UNIT', valA: teamA.powerUnit, valB: teamB.powerUnit, isNumeric: false },
-              { label: 'TEAM PRINCIPAL', valA: teamA.principal, valB: teamB.principal, isNumeric: false },
-            ].map((row, idx) => {
-              const aWins = row.isNumeric && Number(row.valA) > Number(row.valB)
-              const bWins = row.isNumeric && Number(row.valB) > Number(row.valA)
+            <div className="p-2.5 bg-[#111111] rounded-none border border-[#222222] font-bold tabular-nums">{teamA.championships}</div>
+            <div className="p-2.5 text-[#858585] text-[10px] uppercase self-center">WORLD TITLES</div>
+            <div className="p-2.5 bg-[#111111] rounded-none border border-[#222222] font-bold tabular-nums">{teamB.championships}</div>
 
-              return (
-                <div key={idx} className="grid grid-cols-3 p-3 text-center items-center hover:bg-graphite-800/40 transition-colors">
-                  <span className={`font-bold tabular-nums ${aWins ? 'text-white' : 'text-graphite-400'}`}>
-                    {row.valA} {aWins && '▲'}
-                  </span>
-                  <span className="text-[10px] text-graphite-400 uppercase font-mono">
-                    {row.label}
-                  </span>
-                  <span className={`font-bold tabular-nums ${bWins ? 'text-white' : 'text-graphite-400'}`}>
-                    {bWins && '▲'} {row.valB}
-                  </span>
-                </div>
-              )
-            })}
+            <div className="p-2.5 bg-[#111111] rounded-none border border-[#222222] font-bold tabular-nums">{teamA.wins}</div>
+            <div className="p-2.5 text-[#858585] text-[10px] uppercase self-center">GRAND PRIX WINS</div>
+            <div className="p-2.5 bg-[#111111] rounded-none border border-[#222222] font-bold tabular-nums">{teamB.wins}</div>
+
+            <div className="p-2.5 bg-[#111111] rounded-none border border-[#222222] font-bold tabular-nums">{teamA.podiums}</div>
+            <div className="p-2.5 text-[#858585] text-[10px] uppercase self-center">PODIUMS</div>
+            <div className="p-2.5 bg-[#111111] rounded-none border border-[#222222] font-bold tabular-nums">{teamB.podiums}</div>
+
+            <div className="p-2.5 bg-[#111111] rounded-none border border-[#222222] font-bold uppercase">{teamA.powerUnit}</div>
+            <div className="p-2.5 text-[#858585] text-[10px] uppercase self-center">POWER UNIT</div>
+            <div className="p-2.5 bg-[#111111] rounded-none border border-[#222222] font-bold uppercase">{teamB.powerUnit}</div>
+
+            <div className="p-2.5 bg-[#111111] rounded-none border border-[#222222] font-bold uppercase">{teamA.principal}</div>
+            <div className="p-2.5 text-[#858585] text-[10px] uppercase self-center">TEAM PRINCIPAL</div>
+            <div className="p-2.5 bg-[#111111] rounded-none border border-[#222222] font-bold uppercase">{teamB.principal}</div>
           </div>
         </div>
-
       </div>
     </div>
   )

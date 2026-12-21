@@ -1,36 +1,36 @@
-@import './styles/tokens.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  * {
-    border-radius: var(--radius-0);
+  :root {
+    --racing-red: #E10600;
+    --deep-black: #080808;
+    --carbon-black: #111111;
+    --graphite: #1B1B1B;
+    --dark-steel: #292929;
+    --light-grey: #D8D8D8;
+    --pure-white: #F5F5F5;
+    --muted-grey: #858585;
   }
 
-  /* Focus visible accessibility */
-  :focus-visible {
-    outline: 2px solid #FFFFFF !important;
-    outline-offset: 2px !important;
+  * {
+    border-radius: 0px !important;
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: var(--font-sans);
-    background-color: var(--ink);
-    color: var(--graphite-200);
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #080808;
+    color: #F5F5F5;
   }
 
   body {
     margin: 0;
     padding: 0;
     overflow-x: hidden;
-    background-color: var(--ink);
-    color: var(--graphite-200);
+    background-color: #080808;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
   }
 
   #root {
@@ -38,19 +38,11 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: var(--ink);
   }
 
   /* Precision tabular numerical alignment */
-  table,
-  .tabular-nums {
+  table, .tabular-nums {
     font-variant-numeric: tabular-nums;
-  }
-
-  /* Selection highlight */
-  ::selection {
-    background-color: var(--rosso);
-    color: #FFFFFF;
   }
 }
 
@@ -59,60 +51,31 @@
   width: 5px;
   height: 5px;
 }
-
 ::-webkit-scrollbar-track {
-  background: var(--ink);
+  background: #080808;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: var(--graphite-700);
+  background: #292929;
   border-radius: 0px !important;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--graphite-600);
+  background: #E10600;
 }
 
-/* Hairline borders & utility classes */
-.border-subtle {
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Technical grid divider utility */
+.technical-border {
+  border: 1px solid #232736;
 }
 
-.border-b-subtle {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+.technical-border-t {
+  border-top: 1px solid #232736;
 }
 
-.border-t-subtle {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+.technical-border-b {
+  border-bottom: 1px solid #232736;
 }
 
-.border-l-subtle {
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.border-r-subtle {
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.border-emphasis {
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-/* High-density Bloomberg-style Data Panel */
-.f1-panel {
-  background-color: var(--graphite-900);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Reduced Motion Override */
-@media (prefers-reduced-motion: reduce) {
-
-  *,
-  ::before,
-  ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+.technical-panel {
+  background-color: #0E1017;
+  border: 1px solid #1E2230;
 }
